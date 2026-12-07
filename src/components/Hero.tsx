@@ -7,8 +7,8 @@ import { hero } from "@/lib/content";
 import { site } from "@/lib/site";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
-// Qo‘l qovushtirgan → kaft bilan taklif (haqiqiy foto; telefon uchun yengil "-sm" nusxa)
-const FRAMES = ["cross", "present"];
+// Bitta kadr (burilishsiz). Bir nechta nom berilsa — scroll bilan piksel o‘tishi ishlaydi. "-sm" — telefon uchun
+const FRAMES = ["front"];
 const TOP_FROM = [228, 235, 224]; // #e4ebe0
 const TOP_TO = [184, 201, 179]; // #b8c9b3 — fotodagi shalfey
 const MAX_PIXEL = 26; // o‘tish paytidagi eng katta piksel (CSS px)
@@ -117,9 +117,10 @@ export default function Hero() {
       if (!loaded) return;
 
       // qaysi ikki kadr orasidamiz
-      const turn = smooth(0.03, 0.6, p) * (FRAMES.length - 1);
-      const i = Math.min(Math.floor(turn), FRAMES.length - 2);
-      const te = smooth(0.18, 0.82, turn - i);
+      const last = FRAMES.length - 1;
+      const turn = smooth(0.03, 0.6, p) * last;
+      const i = Math.min(Math.floor(turn), Math.max(0, last - 1));
+      const te = last ? smooth(0.18, 0.82, turn - i) : 0;
       const burst = Math.sin(Math.PI * te);
 
       let intro = 0;
@@ -127,7 +128,7 @@ export default function Hero() {
       const pxCss = Math.max(1, intro, 1 + MAX_PIXEL * burst);
 
       const A = imgs[i];
-      const B = imgs[i + 1];
+      const B = imgs[Math.min(i + 1, last)];
       ctx.clearRect(0, 0, W, H);
 
       if (pxCss < 1.05) {
@@ -217,7 +218,7 @@ export default function Hero() {
           <div className="hero-portrait absolute left-1/2 z-10 -translate-x-1/2">
             {reduced ? (
               <Image
-                src="/images/hero/cross.webp"
+                src="/images/hero/front.webp"
                 alt={`${site.name} — ${site.role}`}
                 fill
                 priority

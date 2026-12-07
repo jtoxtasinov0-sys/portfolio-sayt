@@ -11,9 +11,9 @@ export default function Nav() {
   return (
     <header className="drop-in fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-3 px-4 pt-4 md:px-8 md:pt-6">
       {/* ism + kasb: har doim ko‘rinib turadi */}
-      <a href="#top" className="glass flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4" aria-label={`${site.name} — ${site.role}, bosh sahifa`}>
-        <span className="relative h-9 w-9 overflow-hidden rounded-full bg-sage-2">
-          <Image src="/images/avatar.webp" alt="" fill sizes="36px" className="object-cover" />
+      <a href="#top" className="glass flex items-center gap-3 rounded-full py-1 pl-1 pr-5" aria-label={`${site.name} — ${site.role}, bosh sahifa`}>
+        <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-sage-2 ring-2 ring-white/80">
+          <Image src="/images/avatar.webp" alt="" fill sizes="40px" className="object-cover" />
         </span>
         <span className="flex flex-col leading-tight">
           <span className="text-sm font-semibold">{site.name}</span>

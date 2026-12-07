@@ -728,19 +728,24 @@ article:nth-child(3n + 3) .app-stage .phone {
 .step.in::before {
   transform: scaleX(1);
 }
-/* hero portreti: shaffoflik + blur bilan chiqadi */
+/* hero portreti: pastdan yumshoq parda ochilgandek ko‘tarilib chiqadi */
+@property --rv {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
 .portrait-in {
-  opacity: 0;
-  filter: blur(28px);
-  transform: scale(1.04);
+  --rv: -30%;
+  -webkit-mask-image: linear-gradient(to top, #000 var(--rv), transparent calc(var(--rv) + 30%));
+  mask-image: linear-gradient(to top, #000 var(--rv), transparent calc(var(--rv) + 30%));
+  transform: translateY(7%) scale(1.035);
+  transform-origin: 50% 100%;
   transition:
-    opacity 1.4s var(--ease-out-expo),
-    filter 1.8s var(--ease-out-expo),
-    transform 2s var(--ease-out-expo);
+    --rv 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
+    transform 2.3s var(--ease-out-expo) 0.3s;
 }
 .portrait-in.on {
-  opacity: 1;
-  filter: blur(0);
+  --rv: 100%;
   transform: none;
 }
 } /* @layer components */
@@ -792,8 +797,8 @@ article:nth-child(3n + 3) .app-stage .phone {
     transition: none;
   }
   .portrait-in {
-    opacity: 1;
-    filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
   .app-stage .phone,
   .site-stage .browser {

@@ -28,6 +28,13 @@ export default function Home() {
         <Contact />
       </main>
       <footer className="bg-navy px-5 pb-10 text-paper/60 md:px-10">
+        <div aria-hidden className="reveal-letters footer-mark pb-10 pt-20 md:pt-28">
+          {[...site.name].map((ch, i) => (
+            <span key={i} style={{ "--i": i } as React.CSSProperties}>
+              {ch}
+            </span>
+          ))}
+        </div>
         <div className="mx-auto flex max-w-6xl flex-col gap-4 border-t border-white/10 pt-8 text-sm md:flex-row md:items-center md:justify-between">
           <span>
             <span className="text-paper">{site.name}</span> — {site.role}

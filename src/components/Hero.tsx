@@ -72,7 +72,6 @@ export default function Hero() {
     let W = 1;
     let H = 1;
     let loaded = false;
-    let introStart = 0;
     let lastFront = false;
 
     const resize = () => {
@@ -98,7 +97,7 @@ export default function Hero() {
       return clamp((vh - next.getBoundingClientRect().top) / (0.45 * vh));
     };
 
-    const draw = (now: number) => {
+    const draw = () => {
       raf = 0;
       if (!alive) return;
       const p = progress();
@@ -123,9 +122,7 @@ export default function Hero() {
       const te = last ? smooth(0.18, 0.82, turn - i) : 0;
       const burst = Math.sin(Math.PI * te);
 
-      let intro = 0;
-      if (introStart) intro = (1 - clamp((now - introStart) / 1500)) ** 3 * 72;
-      const pxCss = Math.max(1, intro, 1 + MAX_PIXEL * burst);
+      const pxCss = Math.max(1, 1 + MAX_PIXEL * burst);
 
       const A = imgs[i];
       const B = imgs[Math.min(i + 1, last)];
@@ -163,7 +160,6 @@ export default function Hero() {
         ctx.drawImage(off, 0, 0, sw, sh, 0, 0, W, H);
       }
 
-      if (intro > 0.02) schedule();
     };
 
     const schedule = () => {
@@ -173,7 +169,6 @@ export default function Hero() {
     Promise.all(imgs.map((im) => im.decode().catch(() => undefined))).then(() => {
       if (!alive) return;
       loaded = true;
-      introStart = performance.now();
       setReady(true);
       schedule();
     });
@@ -230,7 +225,7 @@ export default function Hero() {
                 ref={canvasRef}
                 role="img"
                 aria-label={`${site.name} — ${site.role}`}
-                className={`h-full w-full transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
+                className={`portrait-in h-full w-full ${ready ? "on" : ""}`}
               />
             )}
           </div>

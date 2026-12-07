@@ -122,15 +122,12 @@ section[id] {
   padding: 0.12em 0.03em 0.07em;
   margin: -0.12em -0.03em -0.07em;
   background-image:
-    linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.6) 50%, transparent 62%),
     linear-gradient(180deg, rgb(63 107 82 / 0) 18%, rgb(63 107 82 / 0.7) 72%, rgb(127 174 138 / 0.95) 100%),
     linear-gradient(90deg, #2a4a43 0%, #1d2230 38%, #1d2230 58%, #2f5446 100%);
   background-size:
-    300% 100%,
     100% 150%,
     calc(var(--n) * 100%) 100%;
   background-position:
-    0% 0,
     0 calc(var(--p) * 100%),
     calc(var(--i) / (var(--n) - 1) * 100%) 0;
   background-repeat: no-repeat;
@@ -141,26 +138,11 @@ section[id] {
   transform: translateY(112%) rotate(7deg);
   transform-origin: 0% 100%;
   animation:
-    wm-rise 1.35s var(--ease-out-expo) calc(var(--i) * 65ms + 250ms) forwards,
-    wm-sheen 1.6s ease-in-out calc(var(--i) * 70ms + 1.6s) 1 backwards;
+    wm-rise 1.35s var(--ease-out-expo) calc(var(--i) * 65ms + 250ms) forwards;
 }
 @keyframes wm-rise {
   to {
     transform: none;
-  }
-}
-@keyframes wm-sheen {
-  from {
-    background-position:
-      100% 0,
-      0 0,
-      calc(var(--i) / (var(--n) - 1) * 100%) 0;
-  }
-  to {
-    background-position:
-      0% 0,
-      0 0,
-      calc(var(--i) / (var(--n) - 1) * 100%) 0;
   }
 }
 
@@ -176,7 +158,9 @@ section[id] {
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.01em;
+  translate: var(--mx, 0px) var(--my, 0px);
   transition:
+    translate 0.6s var(--ease-out-expo),
     transform 0.45s var(--ease-out-expo),
     background-color 0.3s ease,
     color 0.3s ease;
@@ -598,6 +582,167 @@ details[open] .faq-icon {
   border-radius: 99px;
   background: #11141b;
 }
+
+/* ——— qo‘shimcha harakatlar ——— */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 90;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent), #7fae8a);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+/* sarlavha so‘zlari navbat bilan ko‘tariladi */
+.rw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.rw > span {
+  display: inline-block;
+  transform-origin: 0% 100%;
+  transition: transform 1.25s var(--ease-out-expo);
+  transition-delay: calc(var(--d) * 90ms);
+}
+/* footer: ism harflari */
+.footer-mark {
+  font-family: var(--font-anton), "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  font-size: 17vw;
+  line-height: 0.86;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  padding-top: 0.05em;
+}
+.footer-mark > span {
+  display: inline-block;
+  background: linear-gradient(180deg, #eef3ea 10%, #7fae8a 115%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  transition: transform 1.4s var(--ease-out-expo);
+  transition-delay: calc(var(--i) * 55ms);
+}
+@media (scripting: enabled) {
+  .reveal-words:not(.in) .rw > span {
+    transform: translateY(110%) rotate(4deg);
+  }
+  .reveal-letters:not(.in) > span {
+    transform: translateY(105%) rotate(6deg);
+  }
+}
+/* 3D egilish — sichqoncha ortidan */
+[data-tilt] {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.9s var(--ease-out-expo);
+}
+[data-tilt].tilting {
+  transition-duration: 0.3s;
+}
+/* telefonlar sekin suzadi */
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -1.8cqw;
+  }
+}
+.app-stage .phone {
+  animation: float 6.5s ease-in-out infinite;
+}
+article:nth-child(3n + 2) .app-stage .phone {
+  animation-delay: -2.2s;
+}
+article:nth-child(3n + 3) .app-stage .phone {
+  animation-delay: -4.4s;
+}
+/* brauzer oynasi scroll bilan ko‘tariladi */
+@keyframes drift {
+  from {
+    translate: 0 8%;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@supports (animation-timeline: view()) {
+  .site-stage .browser {
+    animation: drift linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 55%;
+  }
+}
+/* xizmat qatori: hover'da yumshoq fon */
+.svc-row {
+  position: relative;
+  isolation: isolate;
+}
+.svc-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 -20px;
+  z-index: -1;
+  border-radius: 22px;
+  background: rgb(63 107 82 / 0.07);
+  opacity: 0;
+  transform: scaleY(0.7);
+  transition:
+    opacity 0.45s ease,
+    transform 0.7s var(--ease-out-expo);
+}
+.svc-num {
+  display: inline-block;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+@media (hover: hover) {
+  .svc-row:hover::before {
+    opacity: 1;
+    transform: none;
+  }
+  .svc-row:hover .svc-num {
+    transform: translateX(10px);
+  }
+}
+/* jarayon: har qadam tepasida chiziq chiziladi */
+.step {
+  position: relative;
+}
+.step::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 1.3s var(--ease-out-expo) 0.25s;
+}
+.step.in::before {
+  transform: scaleX(1);
+}
+/* hero portreti: shaffoflik + blur bilan chiqadi */
+.portrait-in {
+  opacity: 0;
+  filter: blur(28px);
+  transform: scale(1.04);
+  transition:
+    opacity 1.4s var(--ease-out-expo),
+    filter 1.8s var(--ease-out-expo),
+    transform 2s var(--ease-out-expo);
+}
+.portrait-in.on {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
 } /* @layer components */
 
 /* Kamroq harakat: fazoviy harakatlar o‘chadi, kontent darhol ko‘rinadi */
@@ -635,5 +780,30 @@ details[open] .faq-icon {
   .btn:hover,
   .btn:hover svg {
     transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw > span,
+  .footer-mark > span,
+  [data-tilt],
+  .portrait-in {
+    transform: none !important;
+    transition: none;
+  }
+  .portrait-in {
+    opacity: 1;
+    filter: none;
+  }
+  .app-stage .phone,
+  .site-stage .browser {
+    animation: none;
+  }
+  .step::before {
+    transform: none;
+    transition: none;
+  }
+  .btn {
+    translate: none;
   }
 }

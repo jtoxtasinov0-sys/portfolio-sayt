@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Check, Plus } from "lucide-react";
 import { apps, brain, faq, process, services, sites, statement, type Project } from "@/lib/content";
@@ -5,8 +6,15 @@ import OfficeViewer from "./OfficeViewer";
 
 function SectionHead({ title }: { title: string }) {
   return (
-    <h2 className="reveal-mask headline mb-12 max-w-[16ch] text-[clamp(44px,7.4vw,118px)] md:mb-20">
-      <span>{title}</span>
+    <h2 className="reveal-words headline mb-12 max-w-[16ch] text-[clamp(44px,7.4vw,118px)] md:mb-20">
+      <span className="sr-only">{title}</span>
+      {title.split(" ").map((w, i) => (
+        <Fragment key={i}>
+          <span className="rw" aria-hidden>
+            <span style={{ "--d": i } as React.CSSProperties}>{w}</span>
+          </span>{" "}
+        </Fragment>
+      ))}
     </h2>
   );
 }
@@ -92,9 +100,9 @@ export function Services() {
           {services.map((s, i) => (
             <li
               key={s.title}
-              className="reveal grid gap-5 border-b border-ink/15 py-9 md:grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)] md:gap-10 md:py-12"
+              className="svc-row reveal grid gap-5 border-b border-ink/15 py-9 md:grid-cols-[88px_minmax(0,1fr)_minmax(0,1fr)] md:gap-10 md:py-12"
             >
-              <span className="headline text-[44px] leading-none text-accent md:text-[56px]">{String(i + 1).padStart(2, "0")}</span>
+              <span className="svc-num headline text-[44px] leading-none text-accent md:text-[56px]">{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <h3 className="display text-[clamp(28px,3.2vw,44px)]">{s.title}</h3>
                 {(s.duration || s.price) && (
@@ -182,6 +190,7 @@ export function Projects() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="site-stage block"
+                data-tilt
                 style={{ "--tint": p.tint } as React.CSSProperties}
                 tabIndex={-1}
                 aria-hidden
@@ -220,6 +229,7 @@ export function Projects() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="app-stage"
+                data-tilt
                 style={{ "--tint": p.tint } as React.CSSProperties}
                 tabIndex={-1}
                 aria-hidden
@@ -264,7 +274,7 @@ export function Process() {
         <SectionHead title="Qanday ishlaymiz" />
         <ol className="grid gap-px overflow-hidden rounded-[28px] bg-ink/10 sm:grid-cols-2 lg:grid-cols-5">
           {process.map((s, i) => (
-            <li key={s.title} className="reveal bg-sage-0 p-6 md:p-7" style={{ transitionDelay: `${i * 80}ms` }}>
+            <li key={s.title} className="reveal step bg-sage-0 p-6 md:p-7" style={{ transitionDelay: `${i * 80}ms` }}>
               <span className="label text-accent">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-10 text-xl font-semibold tracking-tight">{s.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-2">{s.text}</p>

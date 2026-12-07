@@ -81,7 +81,7 @@ export default function Contact() {
                 <Check size={22} aria-hidden />
               </span>
               <h3 className="display mt-6 text-4xl">Rahmat!</h3>
-              <p className="mt-3 text-paper/70">Arizangiz keldi. 24 soat ichida javob beraman.</p>
+              <p className="mt-3 text-paper/70">Rahmat! Tez orada javob beraman.</p>
             </div>
           ) : (
             <form onSubmit={onSubmit} noValidate className="rounded-[28px] bg-white/5 p-6 md:p-10">

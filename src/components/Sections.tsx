@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight, Check, Plus } from "lucide-react";
 import { apps, brain, faq, process, services, sites, statement, type Project } from "@/lib/content";
+import OfficeViewer from "./OfficeViewer";
 
 function SectionHead({ title }: { title: string }) {
   return (
@@ -55,17 +56,16 @@ export function Brain() {
               ))}
             </div>
             <p className="mt-8 border-l border-accent pl-4 text-ink-2">{brain.note}</p>
-            <a href={brain.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-8">
+            <OfficeViewer src={brain.link} title="3D ofis" className="btn btn-primary mt-8">
               {brain.linkLabel}
               <ArrowUpRight size={16} aria-hidden />
-            </a>
+            </OfficeViewer>
           </div>
-          <a
-            href={brain.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="reveal-media group relative block overflow-hidden rounded-[28px] bg-navy shadow-[0_30px_80px_-40px_rgb(29_34_48/0.6)] [--r:28px]"
-            aria-label={brain.linkLabel}
+          <OfficeViewer
+            src={brain.link}
+            title="3D ofis"
+            ariaLabel={brain.linkLabel}
+            className="reveal-media group relative block w-full overflow-hidden rounded-[28px] bg-navy shadow-[0_30px_80px_-40px_rgb(29_34_48/0.6)] [--r:28px]"
           >
             <Image
               src={brain.image}
@@ -75,7 +75,7 @@ export function Brain() {
               sizes="(min-width: 768px) 55vw, 100vw"
               className="h-auto w-full"
             />
-          </a>
+          </OfficeViewer>
         </div>
       </div>
     </section>
@@ -115,7 +115,7 @@ export function Services() {
             </li>
           ))}
         </ol>
-        <p className="reveal mt-8 text-ink-2">Aniq narx vazifaga bog‘liq — bepul konsultatsiyada hisoblab beraman.</p>
+        <p className="reveal mt-8 text-ink-2">Narx vazifaga qarab — konsultatsiyada aytaman.</p>
       </div>
     </section>
   );

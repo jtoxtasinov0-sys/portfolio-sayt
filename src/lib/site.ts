@@ -1,11 +1,10 @@
 // Brend va kontaktlar. Bo‘sh qolgan maydonlar saytda ko‘rinmaydi.
 export const site = {
-  // TODO: ismingizni yozing
-  name: "[Ismingiz]",
+  name: "Abdurahmon",
   role: "AI mutaxassis",
   url: "https://example.uz", // TODO: domen
   description:
-    "AI agentlar, Telegram botlar, Mini App va landing page. Biznesdagi takroriy ishlarni AI’ga topshiraman.",
+    "AI agentlar, Telegram bot, Mini App va landing page.",
   contacts: {
     telegram: "", // TODO: masalan "username" (@ belgisiz)
     instagram: "", // TODO

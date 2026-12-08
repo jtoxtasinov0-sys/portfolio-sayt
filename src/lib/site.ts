@@ -4,7 +4,8 @@ type Contacts = { telegram: string; instagram: string; phone: string };
 export const site = {
   name: "Abdurahmon",
   role: "AI mutaxassis",
-  url: "https://example.uz", // TODO: domen
+  // Havola ulashilganda rasm va sarlavha shu manzil bilan chiqadi (og:image, og:url)
+  url: "https://portfolio.179.197.255.13.sslip.io",
   description:
     "AI agentlar, Telegram bot, Mini App va landing page.",
   contacts: {

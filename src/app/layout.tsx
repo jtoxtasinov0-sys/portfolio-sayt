@@ -25,12 +25,18 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: `${site.name} — ${site.role}`,
   description: site.description,
+  alternates: { canonical: "/" },
+  // Rasm — app/opengraph-image.jpg (saytning bosh ekrani, 1200×630): Next.js og:image teglarini o‘zi qo‘yadi
   openGraph: {
     title: `${site.name} — ${site.role}`,
     description: site.description,
+    url: "/",
+    siteName: site.name,
     locale: "uz_UZ",
     type: "website",
   },
+  // Katta rasmli kartochka; rasm, sarlavha va tavsif openGraph'dan olinadi
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

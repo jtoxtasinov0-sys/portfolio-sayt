@@ -193,8 +193,14 @@ export const reviews = {
     poster: "/images/reviews/fikr-video-poster.webp",
     duration: 17,
     label: "Video-fikr",
-    who: "Mijoz o‘z so‘zi bilan", // TODO: mijozning ismi va loyihasi (masalan "Ism — Loyiha")
-    text: "Bosing — ovoz bilan eshiting.",
+    // fikr egasi — Instagram profilidan (ko‘k belgili)
+    who: "Noir Nabiev",
+    role: "Bloger · YouTuber",
+    verified: true,
+    avatar: "/images/reviews/noir-avatar.webp",
+    audience: { value: "554K", label: "Instagram’da obunachi" },
+    handle: "noir_nabiev",
+    link: "https://www.instagram.com/noir_nabiev/",
   },
   reel: {
     id: "motion",

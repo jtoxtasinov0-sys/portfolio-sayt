@@ -47,7 +47,7 @@ function ProofStack() {
   return (
     <span className="proof-stack flex -space-x-2" aria-hidden>
       <Image src="/images/reviews/tayyor-logo.webp" alt="" width={28} height={28} className="h-7 w-7 rounded-full" />
-      <Image src="/images/reviews/fikr-video-poster.webp" alt="" width={28} height={28} className="h-7 w-7 rounded-full object-cover" />
+      <Image src="/images/reviews/noir-avatar.webp" alt="" width={28} height={28} className="h-7 w-7 rounded-full object-cover" />
       <span className="avatar-initials grid h-7 w-7 place-items-center rounded-full text-[10px] font-semibold">FZ</span>
       <span
         className="avatar-initials grid h-7 w-7 place-items-center rounded-full text-[10px] font-semibold"

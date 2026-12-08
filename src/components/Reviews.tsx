@@ -6,6 +6,23 @@ import VideoNote from "./VideoNote";
 import ReelPlayer from "./ReelPlayer";
 import ShotViewer from "./ShotViewer";
 import VoiceMessage from "./VoiceMessage";
+import { BrandIcon } from "./Socials";
+
+// Instagram’dagi ko‘k «tasdiqlangan» belgisi
+function VerifiedBadge({ size = 20 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} className="shrink-0" role="img" aria-label="Tasdiqlangan profil">
+      <polygon
+        points="12.00,1.40 13.79,2.98 16.06,2.21 17.11,4.35 19.50,4.50 19.65,6.89 21.79,7.94 21.02,10.21 22.60,12.00 21.02,13.79 21.79,16.06 19.65,17.11 19.50,19.50 17.11,19.65 16.06,21.79 13.79,21.02 12.00,22.60 10.21,21.02 7.94,21.79 6.89,19.65 4.50,19.50 4.35,17.11 2.21,16.06 2.98,13.79 1.40,12.00 2.98,10.21 2.21,7.94 4.35,6.89 4.50,4.50 6.89,4.35 7.94,2.21 10.21,2.98"
+        fill="#3897f0"
+        stroke="#3897f0"
+        strokeWidth={1.4}
+        strokeLinejoin="round"
+      />
+      <path d="m7.6 12.3 3 2.9 5.8-6" fill="none" stroke="#fff" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 function Avatar({ c, size, ring = false }: { c: ChatReview; size: number; ring?: boolean }) {
   const inner = c.avatar ? (
@@ -184,11 +201,41 @@ export default function Reviews() {
               </span>
             </div>
             <div className="flex flex-1 items-center justify-center py-8 md:py-10">
-              <VideoNote id={vn.id} src={vn.src} poster={vn.poster} duration={vn.duration} label={vn.label} />
+              <VideoNote id={vn.id} src={vn.src} poster={vn.poster} duration={vn.duration} label={`${vn.label} — ${vn.who}`} />
             </div>
-            <div>
-              <h3 className="display text-[clamp(24px,2.4vw,32px)]">{vn.who}</h3>
-              <p className="mt-2 text-paper/60">{vn.text}</p>
+            {/* fikr egasi: bloger kartasi */}
+            <div className="creator">
+              <div className="flex items-center gap-4">
+                <span className="ig-ring block shrink-0 rounded-full p-[2.5px]">
+                  <span className="block rounded-full bg-navy p-[2.5px]">
+                    <Image
+                      src={vn.avatar}
+                      alt={vn.who}
+                      width={64}
+                      height={64}
+                      className="h-14 w-14 rounded-full object-cover md:h-16 md:w-16"
+                    />
+                  </span>
+                </span>
+                <div className="min-w-0">
+                  <h3 className="display flex items-center gap-2 text-[clamp(24px,2.4vw,32px)]">
+                    {vn.who}
+                    {vn.verified && <VerifiedBadge size={22} />}
+                  </h3>
+                  <p className="mt-1 text-paper/60">{vn.role}</p>
+                </div>
+              </div>
+              <div className="creator-bar">
+                <span className="flex items-baseline gap-2.5">
+                  <b className="creator-num">{vn.audience.value}</b>
+                  <span className="text-sm leading-tight text-paper/60">{vn.audience.label}</span>
+                </span>
+                <a href={vn.link} target="_blank" rel="noopener noreferrer" className="creator-link">
+                  <BrandIcon id="instagram" size={15} />
+                  <span>@{vn.handle}</span>
+                  <ArrowUpRight size={15} aria-hidden />
+                </a>
+              </div>
             </div>
           </article>
 

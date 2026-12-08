@@ -5,16 +5,10 @@ import RevealObserver from "@/components/RevealObserver";
 import Reviews from "@/components/Reviews";
 import SmoothScroll from "@/components/SmoothScroll";
 import { Brain, Faq, Process, Projects, Services, Statement } from "@/components/Sections";
-import { site } from "@/lib/site";
+import { site, socials } from "@/lib/site";
+import { BrandIcon } from "@/components/Socials";
 
 export default function Home() {
-  const tg: string = site.contacts.telegram;
-  const ig: string = site.contacts.instagram;
-  const socials = [
-    { label: "Telegram", href: `https://t.me/${tg}`, show: Boolean(tg) },
-    { label: "Instagram", href: `https://instagram.com/${ig}`, show: Boolean(ig) },
-  ].filter((s) => s.show);
-
   return (
     <>
       <Nav />
@@ -41,10 +35,17 @@ export default function Home() {
           <span>
             <span className="text-paper">{site.name}</span> — {site.role}
           </span>
-          <span className="flex gap-5">
-            {socials.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-paper">
-                {s.label}
+          <span className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            {socials().map((s) => (
+              <a
+                key={s.id}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 transition-colors hover:text-paper"
+              >
+                <BrandIcon id={s.id} size={16} />
+                {s.handle}
               </a>
             ))}
             <span>© {site.year}</span>

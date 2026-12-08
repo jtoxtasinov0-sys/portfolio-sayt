@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Send } from "lucide-react";
+import { Check } from "lucide-react";
 import { contact } from "@/lib/content";
 import { site, telegramLink } from "@/lib/site";
+import { SocialCards } from "@/components/Socials";
 
 type Status = "idle" | "sending" | "done" | "error";
 type Errors = { name?: string; phone?: string };
@@ -66,12 +67,7 @@ export default function Contact() {
               </li>
             ))}
           </ul>
-          {tg && (
-            <a href={tg} target="_blank" rel="noopener noreferrer" className="btn btn-light mt-10">
-              Telegram’da yozish
-              <Send size={16} aria-hidden />
-            </a>
-          )}
+          <SocialCards className="mt-10" />
         </div>
 
         <div className="reveal">
@@ -132,7 +128,14 @@ export default function Contact() {
               </button>
               {status === "error" && (
                 <p role="alert" className="mt-4 text-sm text-[#ffb4a8]">
-                  {errorText}. {tg ? "Telegram orqali yozing." : "Birozdan keyin qayta urinib ko‘ring."}
+                  {errorText}.{" "}
+                  {tg ? (
+                    <a href={tg} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                      Telegram orqali yozing.
+                    </a>
+                  ) : (
+                    "Birozdan keyin qayta urinib ko‘ring."
+                  )}
                 </p>
               )}
               <p className="mt-4 text-center text-xs text-paper/50">Ma’lumotlaringiz faqat {site.name} ga boradi.</p>

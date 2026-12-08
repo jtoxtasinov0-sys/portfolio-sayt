@@ -888,6 +888,58 @@ article:nth-child(3n + 3) .app-stage .phone {
 .creator-link:hover svg:last-child {
   translate: 2px -2px;
 }
+/* sahna tepasidagi kichik havola (masalan, «Saytni ochish») */
+.stage-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-paper);
+  background: rgb(255 255 255 / 0.08);
+  transition: background-color 0.3s ease;
+}
+.stage-link:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+/* yozishma ostida: mijozning Instagram sahifasi */
+.profile-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.6s var(--ease-out-expo);
+}
+.profile-bar:hover {
+  background: rgb(255 255 255 / 0.09);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  transform: translateY(-2px);
+}
+.profile-bar:focus-visible,
+.creator-link:focus-visible,
+.stage-link:focus-visible {
+  outline: 2px solid var(--color-accent-soft);
+  outline-offset: 3px;
+}
+/* sarlavha yonida: fikr qoldirganlarning jami auditoriyasi */
+.reach {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 20px 10px 10px;
+  border-radius: 26px;
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+}
 
 /* dumaloq video-xabar */
 .vnote {
@@ -1777,6 +1829,7 @@ html:has(.shot-dialog[open]) {
     display: none;
   }
   .social-card:hover,
+  .profile-bar:hover,
   .social-card:hover .social-cta svg {
     transform: none;
     translate: none;

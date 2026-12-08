@@ -163,6 +163,59 @@ export const apps: Project[] = [
   },
 ];
 
+// Fikr egalarining Instagram profillari (profil skrinshotlaridan, 2026-yil dekabr holati).
+export type Profile = {
+  name: string;
+  role: string;
+  avatar: string;
+  verified?: boolean;
+  followers: string; // Instagram obunachilari, masalan "79.3K"
+  link: { app: "instagram" | "telegram"; handle: string; href: string };
+};
+
+const ig = (handle: string) => ({ app: "instagram" as const, handle, href: `https://www.instagram.com/${handle}/` });
+
+export const profiles = {
+  noir: {
+    name: "Noir Nabiev",
+    role: "Bloger · YouTuber",
+    avatar: "/images/reviews/noir-avatar.webp",
+    verified: true,
+    followers: "554K",
+    link: ig("noir_nabiev"),
+  },
+  adhamov: {
+    name: "Asilbek Adhamov",
+    role: "Motion Mastery Club · motion dizayn kursi",
+    avatar: "/images/reviews/adhamov-avatar.webp",
+    verified: true,
+    followers: "7.9K",
+    link: ig("adhamov.motion"),
+  },
+  ippo: {
+    name: "IPPO Korea",
+    role: "Jenshen va kosmetika",
+    avatar: "/images/reviews/ippo-avatar.webp",
+    followers: "79.3K",
+    link: ig("ippo_by_fotimazuhra"),
+  },
+  tayyor: {
+    name: "Tayyor & Sweet",
+    role: "Koreyada yarimtayyor mahsulotlar",
+    avatar: "/images/reviews/tayyor-avatar.webp",
+    followers: "20K",
+    // TODO: Instagram username to‘liq kelsa — ig("...") ga almashtirish
+    link: { app: "telegram", handle: "tayyorsweet_bot", href: "https://t.me/tayyorsweet_bot" },
+  },
+  lusso: {
+    name: "Lusso Brand",
+    role: "Krossovka · parfyum · ko‘zoynak",
+    avatar: "/images/reviews/lusso-avatar.webp",
+    followers: "12.3K",
+    link: ig("lusso_brand.kr"),
+  },
+} satisfies Record<string, Profile>;
+
 // Mijozlar fikri — faqat haqiqiy yozishma va videolar. Chatdagi matnlar o‘zgartirilmagan (asl skrinshot ham bor).
 export type ChatReview = {
   id: string;
@@ -180,12 +233,15 @@ export type ChatReview = {
   // javob: matn yoki ovozli xabar (peaks — to‘lqin shakli, audiodan hisoblangan)
   reply: { text: string; time: string; voice?: { src: string; duration: number; peaks: number[] } };
   shot: { src: string; width: number; height: number };
+  profile?: Profile; // mijozning Instagram sahifasi
 };
 
 export const reviews = {
   title: "Mijozlar nima deydi",
   note: "Yozishma, video va ovozli xabarlar — tahrirsiz, qanday bo‘lsa shunday.",
   // yugurik yozuv: mijozlarning o‘z so‘zlari
+  // fikr qoldirganlarning jami auditoriyasi: 554K + 79.3K + 20K + 12.3K + 7.9K ≈ 673K
+  reach: { value: "670K+", label: "fikr qoldirganlarning Instagram’dagi jami obunachisi" },
   marquee: ["Buncha chiroyli", "Rahmat", "Mashaallah", "Yaxshi chiqibdi", "Alloh rozi bo‘lsin", "Katta sog‘ bo‘ling"],
   videoNote: {
     id: "video",
@@ -193,14 +249,7 @@ export const reviews = {
     poster: "/images/reviews/fikr-video-poster.webp",
     duration: 17,
     label: "Video-fikr",
-    // fikr egasi — Instagram profilidan (ko‘k belgili)
-    who: "Noir Nabiev",
-    role: "Bloger · YouTuber",
-    verified: true,
-    avatar: "/images/reviews/noir-avatar.webp",
-    audience: { value: "554K", label: "Instagram’da obunachi" },
-    handle: "noir_nabiev",
-    link: "https://www.instagram.com/noir_nabiev/",
+    profile: profiles.noir,
   },
   reel: {
     id: "motion",
@@ -208,9 +257,9 @@ export const reviews = {
     poster: "/images/reviews/motion-reel-poster.webp",
     label: "Sayt videoda",
     project: "Motion Mastery Club",
-    text: "Tayyor sayt — ekranda, jonli.",
     link: "https://adhamov-motion.vercel.app/",
-    linkLabel: "adhamov-motion.vercel.app",
+    linkLabel: "Saytni ochish",
+    profile: profiles.adhamov,
   },
   chats: [
     {
@@ -238,6 +287,7 @@ export const reviews = {
         time: "14:24",
       },
       shot: { src: "/images/reviews/tayyor-chat.webp", width: 860, height: 1037 },
+      profile: profiles.tayyor,
     },
     {
       id: "ippo",
@@ -258,6 +308,7 @@ export const reviews = {
       },
       reply: { text: "Assalomu aleykum Mashaallah yaxshi chiqibdi", time: "15:43" },
       shot: { src: "/images/reviews/ippo-chat.webp", width: 860, height: 1314 },
+      profile: profiles.ippo,
     },
     {
       id: "lusso",
@@ -290,6 +341,7 @@ export const reviews = {
         },
       },
       shot: { src: "/images/reviews/lusso-chat.webp", width: 860, height: 1545 },
+      profile: profiles.lusso,
     },
   ] satisfies ChatReview[],
 };

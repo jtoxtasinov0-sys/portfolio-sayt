@@ -42,19 +42,20 @@ function Wordmark({ text }: { text: string }) {
   );
 }
 
-// mijozlar fikri: uchta kichik avatar (haqiqiy fikr egalari)
+// mijozlar fikri: to‘rtta kichik avatar (haqiqiy fikr egalarining profil rasmlari)
 function ProofStack() {
   return (
     <span className="proof-stack flex -space-x-2" aria-hidden>
-      <Image src="/images/reviews/tayyor-logo.webp" alt="" width={28} height={28} className="h-7 w-7 rounded-full" />
-      <Image src="/images/reviews/noir-avatar.webp" alt="" width={28} height={28} className="h-7 w-7 rounded-full object-cover" />
-      <span className="avatar-initials grid h-7 w-7 place-items-center rounded-full text-[10px] font-semibold">FZ</span>
-      <span
-        className="avatar-initials grid h-7 w-7 place-items-center rounded-full text-[10px] font-semibold"
-        style={{ background: "linear-gradient(160deg, #e9cf8f, #a5803b)" }}
-      >
-        NA
-      </span>
+      {["tayyor", "noir", "ippo", "lusso"].map((k) => (
+        <Image
+          key={k}
+          src={`/images/reviews/${k}-avatar.webp`}
+          alt=""
+          width={28}
+          height={28}
+          className="h-7 w-7 rounded-full object-cover"
+        />
+      ))}
     </span>
   );
 }

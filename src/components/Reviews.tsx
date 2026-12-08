@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight, CheckCheck, ChevronLeft, Phone, Quote, Video } from "lucide-react";
-import { reviews, type ChatReview } from "@/lib/content";
+import { profiles, reviews, type ChatReview, type Profile } from "@/lib/content";
 import { SectionHead } from "./Sections";
 import VideoNote from "./VideoNote";
 import ReelPlayer from "./ReelPlayer";
@@ -21,6 +21,69 @@ function VerifiedBadge({ size = 20 }: { size?: number }) {
       />
       <path d="m7.6 12.3 3 2.9 5.8-6" fill="none" stroke="#fff" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  );
+}
+
+// Instagram’dagidek rangli halqali profil rasmi
+function RingAvatar({ src, alt, className }: { src: string; alt: string; className: string }) {
+  return (
+    <span className="ig-ring block shrink-0 rounded-full p-[2px]">
+      <span className="block rounded-full bg-navy p-[2px]">
+        <Image src={src} alt={alt} width={64} height={64} className={`rounded-full object-cover ${className}`} />
+      </span>
+    </span>
+  );
+}
+
+// video sahnalari ostida: katta profil kartasi
+function ProfileHead({ p }: { p: Profile }) {
+  return (
+    <div>
+      <div className="flex items-center gap-4">
+        <RingAvatar src={p.avatar} alt={p.name} className="h-14 w-14 md:h-16 md:w-16" />
+        <div className="min-w-0">
+          <h3 className="display flex items-center gap-2 text-[clamp(24px,2.4vw,32px)]">
+            {p.name}
+            {p.verified && <VerifiedBadge size={22} />}
+          </h3>
+          <p className="mt-1 text-paper/60">{p.role}</p>
+        </div>
+      </div>
+      <div className="creator-bar">
+        <span className="leading-none">
+          <b className="creator-num block">{p.followers}</b>
+          <span className="mt-1.5 block text-[13px] text-paper/60">Instagram’da obunachi</span>
+        </span>
+        <a href={p.link.href} target="_blank" rel="noopener noreferrer" className="creator-link">
+          <BrandIcon id={p.link.app} size={15} />
+          <span>@{p.link.handle}</span>
+          <ArrowUpRight size={15} aria-hidden />
+        </a>
+      </div>
+    </div>
+  );
+}
+
+// yozishma kartalari ostida: ixcham profil qatori (butun qator — havola)
+function ProfileBar({ p }: { p: Profile }) {
+  return (
+    <a href={p.link.href} target="_blank" rel="noopener noreferrer" className="profile-bar">
+      <RingAvatar src={p.avatar} alt="" className="h-11 w-11" />
+      <span className="min-w-0 flex-1 leading-tight">
+        <span className="flex items-center gap-1.5 font-semibold">
+          <span className="truncate">{p.name}</span>
+          {p.verified && <VerifiedBadge size={16} />}
+        </span>
+        <span className="mt-1 flex items-center gap-1.5 text-sm text-paper/55">
+          <BrandIcon id={p.link.app} size={13} />
+          <span className="truncate">@{p.link.handle}</span>
+        </span>
+      </span>
+      <span className="shrink-0 text-right leading-none">
+        <b className="creator-num block text-[26px]">{p.followers}</b>
+        <span className="mt-1 block text-[11px] text-paper/50">obunachi</span>
+      </span>
+    </a>
   );
 }
 
@@ -171,7 +234,12 @@ function ChatReviewCard({ c, i }: { c: ChatReview; i: number }) {
       <div className="mt-9 flex flex-1 flex-col">
         <ChatWindow c={c} />
       </div>
-      <div className="reveal mt-5">
+      {c.profile && (
+        <div className="reveal mt-5">
+          <ProfileBar p={c.profile} />
+        </div>
+      )}
+      <div className="reveal mt-4">
         <ShotViewer src={c.shot.src} width={c.shot.width} height={c.shot.height} alt={`${c.client} — asl skrinshot`}>
           Asl skrinshot
         </ShotViewer>
@@ -188,7 +256,27 @@ export default function Reviews() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-12 flex flex-col gap-6 md:mb-20 md:flex-row md:items-end md:justify-between md:gap-10">
           <SectionHead title={reviews.title} className="" />
-          <p className="reveal max-w-[30ch] text-lg leading-relaxed text-paper/60 md:pb-3">{reviews.note}</p>
+          <div className="reveal md:shrink-0 md:pb-3">
+            <p className="max-w-[30ch] text-lg leading-relaxed text-paper/60">{reviews.note}</p>
+            <div className="reach mt-6">
+              <span className="flex shrink-0 -space-x-2.5" aria-hidden>
+                {Object.values(profiles).map((p) => (
+                  <Image
+                    key={p.name}
+                    src={p.avatar}
+                    alt=""
+                    width={36}
+                    height={36}
+                    className="h-9 w-9 rounded-full object-cover ring-2 ring-navy"
+                  />
+                ))}
+              </span>
+              <span className="min-w-0 leading-none">
+                <b className="creator-num block text-[30px]">{reviews.reach.value}</b>
+                <span className="mt-1.5 block max-w-[21ch] text-[13px] leading-snug text-paper/60">{reviews.reach.label}</span>
+              </span>
+            </div>
+          </div>
         </div>
 
         {/* videolar */}
@@ -201,64 +289,24 @@ export default function Reviews() {
               </span>
             </div>
             <div className="flex flex-1 items-center justify-center py-8 md:py-10">
-              <VideoNote id={vn.id} src={vn.src} poster={vn.poster} duration={vn.duration} label={`${vn.label} — ${vn.who}`} />
+              <VideoNote id={vn.id} src={vn.src} poster={vn.poster} duration={vn.duration} label={`${vn.label} — ${vn.profile.name}`} />
             </div>
             {/* fikr egasi: bloger kartasi */}
-            <div className="creator">
-              <div className="flex items-center gap-4">
-                <span className="ig-ring block shrink-0 rounded-full p-[2.5px]">
-                  <span className="block rounded-full bg-navy p-[2.5px]">
-                    <Image
-                      src={vn.avatar}
-                      alt={vn.who}
-                      width={64}
-                      height={64}
-                      className="h-14 w-14 rounded-full object-cover md:h-16 md:w-16"
-                    />
-                  </span>
-                </span>
-                <div className="min-w-0">
-                  <h3 className="display flex items-center gap-2 text-[clamp(24px,2.4vw,32px)]">
-                    {vn.who}
-                    {vn.verified && <VerifiedBadge size={22} />}
-                  </h3>
-                  <p className="mt-1 text-paper/60">{vn.role}</p>
-                </div>
-              </div>
-              <div className="creator-bar">
-                <span className="flex items-baseline gap-2.5">
-                  <b className="creator-num">{vn.audience.value}</b>
-                  <span className="text-sm leading-tight text-paper/60">{vn.audience.label}</span>
-                </span>
-                <a href={vn.link} target="_blank" rel="noopener noreferrer" className="creator-link">
-                  <BrandIcon id="instagram" size={15} />
-                  <span>@{vn.handle}</span>
-                  <ArrowUpRight size={15} aria-hidden />
-                </a>
-              </div>
-            </div>
+            <ProfileHead p={vn.profile} />
           </article>
 
           <article id={`fikr-${reel.id}`} className="rv-stage rv-orange reveal" style={{ transitionDelay: "120ms" }}>
             <div className="rv-stage-top">
               <span className="label text-[#ffb98a]">{reel.label}</span>
+              <a href={reel.link} target="_blank" rel="noopener noreferrer" className="stage-link">
+                {reel.linkLabel}
+                <ArrowUpRight size={15} aria-hidden />
+              </a>
             </div>
             <div className="flex flex-1 items-center justify-center py-8 md:py-10">
               <ReelPlayer id={reel.id} src={reel.src} poster={reel.poster} label={reel.project} />
             </div>
-            <div>
-              <h3 className="display text-[clamp(24px,2.4vw,32px)]">{reel.project}</h3>
-              <p className="mt-2 text-paper/60">{reel.text}</p>
-              <a
-                href={reel.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 font-medium underline decoration-paper/25 underline-offset-4 transition-colors hover:decoration-paper"
-              >
-                {reel.linkLabel}
-                <ArrowUpRight size={16} aria-hidden />
-              </a>
-            </div>
+            <ProfileHead p={reel.profile} />
           </article>
         </div>
       </div>

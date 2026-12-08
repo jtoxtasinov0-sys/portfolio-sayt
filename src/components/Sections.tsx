@@ -22,7 +22,7 @@ export function SectionHead({ title, className = "mb-12 md:mb-20" }: { title: st
 /* ——— Muammo: qatorlar scroll'da yonadi ——— */
 export function Statement() {
   return (
-    <section className="sheet relative z-10 -mt-[45svh] bg-navy px-5 pb-28 pt-24 text-paper md:px-10 md:pb-40 md:pt-32">
+    <section className="sheet hero-after relative z-10 bg-navy px-5 pb-28 pt-24 text-paper md:px-10 md:pb-40 md:pt-32">
       <div className="mx-auto max-w-6xl">
         <h2 className="lit text-xl font-medium text-accent-soft md:text-2xl">{statement.label}</h2>
         <div className="mt-10 space-y-3 md:mt-14">

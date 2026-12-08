@@ -138,6 +138,7 @@ export const apps: Project[] = [
     linkLabel: "@lusso_brand_bot",
     image: "/images/projects/screens/lusso.webp",
     tint: "#e2d3ae",
+    review: "lusso",
   },
   {
     name: "IPPO by Fotimazuhra",
@@ -171,18 +172,21 @@ export type ChatReview = {
   project: string;
   avatar: string | null; // null — bosh harflar
   initials: string;
+  tint?: string; // bosh harflar fonining rangi
+  lead?: { text: string; time: string }; // mijozning oldingi xabari (mening javobimdan oldin)
   day: string | null;
-  me: { text: string; time: string };
-  preview: { image: string | null; site: string; title: string; text: string | null; domain: string };
-  reply: { text: string; time: string };
+  me: { text: string; time: string; quote?: { name: string; text: string } };
+  preview: { image: string | null; site: string; title: string; text: string | null; domain: string } | null;
+  // javob: matn yoki ovozli xabar (peaks — to‘lqin shakli, audiodan hisoblangan)
+  reply: { text: string; time: string; voice?: { src: string; duration: number; peaks: number[] } };
   shot: { src: string; width: number; height: number };
 };
 
 export const reviews = {
   title: "Mijozlar nima deydi",
-  note: "Yozishma va videolar — tahrirsiz, qanday bo‘lsa shunday.",
+  note: "Yozishma, video va ovozli xabarlar — tahrirsiz, qanday bo‘lsa shunday.",
   // yugurik yozuv: mijozlarning o‘z so‘zlari
-  marquee: ["Buncha chiroyli", "Rahmat", "Mashaallah", "Yaxshi chiqibdi", "Katta sog‘ bo‘ling"],
+  marquee: ["Buncha chiroyli", "Rahmat", "Mashaallah", "Yaxshi chiqibdi", "Alloh rozi bo‘lsin", "Katta sog‘ bo‘ling"],
   videoNote: {
     id: "video",
     src: "/videos/fikr-video.mp4",
@@ -248,6 +252,38 @@ export const reviews = {
       },
       reply: { text: "Assalomu aleykum Mashaallah yaxshi chiqibdi", time: "15:43" },
       shot: { src: "/images/reviews/ippo-chat.webp", width: 860, height: 1314 },
+    },
+    {
+      id: "lusso",
+      app: "telegram",
+      quote: "Raxmat, Alloh rozi bo‘lsin",
+      client: "Nurulloh aka",
+      project: "Lusso Brand · oyoq kiyim, ko‘zoynak, atirlar",
+      avatar: null,
+      initials: "NA",
+      tint: "linear-gradient(160deg, #e9cf8f, #a5803b)",
+      lead: { text: "Raxmat 🤝 Alloh rozi bolsin", time: "" },
+      day: "8-dekabr",
+      me: {
+        text: "Amiin aytganiz kelsin",
+        time: "20:49",
+        quote: { name: "Nurulloh aka", text: "Raxmat 🤝 Alloh rozi bolsin" },
+      },
+      preview: null,
+      reply: {
+        text: "",
+        time: "12:25",
+        voice: {
+          src: "/videos/lusso-ovoz.m4a",
+          duration: 44,
+          peaks: [
+            0.66, 0.83, 0.86, 0.63, 0.65, 0.72, 0.7, 0.51, 0.7, 0.73, 0.73, 0.65, 1.0, 0.71, 0.74, 0.72, 0.86, 0.4,
+            0.86, 0.75, 0.62, 0.54, 0.53, 0.59, 0.63, 0.69, 0.75, 0.57, 0.75, 0.58, 0.72, 0.64, 0.54, 0.48, 0.93, 0.87,
+            0.71, 0.78, 0.64, 0.52, 0.12, 0.62, 0.72, 0.6, 0.54, 0.56, 0.2, 0.78, 0.68, 0.59, 0.62, 0.4,
+          ],
+        },
+      },
+      shot: { src: "/images/reviews/lusso-chat.webp", width: 860, height: 1545 },
     },
   ] satisfies ChatReview[],
 };

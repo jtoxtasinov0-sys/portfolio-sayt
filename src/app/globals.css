@@ -224,19 +224,35 @@ section[id] {
   --exit: 0;
   --sy: 1.35;
   /* eni bo‘yicha (so‘z ≈ 3.83em), planshetda balandlik bo‘yicha cheklanadi */
-  --wm: min(calc(91vw / 3.83), calc(24svh / (0.87 * var(--sy))));
+  --wm: min(calc(91vw / 3.83), calc(var(--vh, 1svh) * 24 / (0.87 * var(--sy))));
   --wm-top: 102px;
   --wm-h: calc(0.87 * var(--sy) * var(--wm)); /* harflarning ko‘rinadigan bo‘yi */
   /* telefonda: soch harflarning pastki choragiga kirib turadi */
   --head: calc(var(--wm-top) + 0.78 * var(--wm-h));
-  --ph: max(300px, min(150vw, calc((100svh - var(--head) - 150px) / 0.9)));
+  --ph: max(300px, min(150vw, calc((var(--vh, 1svh) * 100 - var(--head) - 150px) / 0.9)));
+  height: calc(var(--vh, 1svh) * 100);
   background: var(--color-navy);
+}
+/* hero scroll uzunligi — barqaror balandlikdan; ostidagi bo‘shliq (panel yig‘ilganda) karta rangida */
+.hero-scroll {
+  height: calc(var(--vh, 1svh) * 230);
+  background: #e6ede2;
+}
+@media (min-width: 1024px) {
+  .hero-scroll {
+    height: calc(var(--vh, 1vh) * 260);
+    background: #d6e2d2;
+  }
+}
+/* keyingi qora varaq hero ustiga chiqadi */
+.hero-after {
+  margin-top: calc(var(--vh, 1svh) * -45);
 }
 @media (min-width: 1024px) {
   .hero-stage {
     --sy: 1.2;
-    --wm: min(calc(94vw / 3.83), calc(46svh / (0.87 * var(--sy))));
-    --ph: min(96svh, 100vw);
+    --wm: min(calc(94vw / 3.83), calc(var(--vh, 1svh) * 46 / (0.87 * var(--sy))));
+    --ph: min(calc(var(--vh, 1svh) * 96), 100vw);
   }
 }
 /* hero — karta: varaq ko‘tarilganda kichrayib, burchaklari yumaloqlanib orqaga ketadi.
@@ -273,12 +289,12 @@ section[id] {
 .hero-wordmark {
   font-size: var(--wm);
   top: var(--wm-top);
-  transform: translateY(calc(var(--p) * -3svh));
+  transform: translateY(calc(var(--p) * var(--vh, 1svh) * -3));
 }
 @media (min-width: 1024px) {
   .hero-wordmark {
-    top: calc(47svh - 0.5 * var(--wm-h));
-    transform: translateY(calc(var(--p) * -5svh)) scale(calc(1 + var(--p) * 0.04));
+    top: calc(var(--vh, 1svh) * 47 - 0.5 * var(--wm-h));
+    transform: translateY(calc(var(--p) * var(--vh, 1svh) * -5)) scale(calc(1 + var(--p) * 0.04));
   }
 }
 .hero-portrait {
@@ -1243,6 +1259,7 @@ article:nth-child(3n + 3) .app-stage .phone {
   background: #efeff3;
 }
 .chat-ig .bubble-reply,
+.chat-ig .bubble-in,
 .chat-ig .bubble-typing {
   background: #efeff1;
 }
@@ -1271,6 +1288,7 @@ article:nth-child(3n + 3) .app-stage .phone {
   box-shadow: 0 1px 1px rgb(0 0 0 / 0.08);
 }
 .chat-tg .bubble-reply,
+.chat-tg .bubble-in,
 .chat-tg .bubble-typing {
   background: #fff;
   border-radius: 18px 18px 18px 6px;
@@ -1302,7 +1320,106 @@ article:nth-child(3n + 3) .app-stage .phone {
   background: linear-gradient(160deg, #f6a7c1, #c06c9a);
 }
 
-/* ketma-ketlik: xabarim → «yozmoqda…» → javob */
+.chat-lead {
+  display: flex;
+  justify-content: flex-start;
+}
+/* javobdagi iqtibos (Telegram reply) */
+.tg-quote {
+  display: block;
+  margin: 0 0 6px;
+  padding: 5px 10px;
+  border-left: 3px solid #4fae4e;
+  border-radius: 4px 10px 10px 4px;
+  background: rgb(79 174 78 / 0.12);
+  font-size: 14px;
+}
+
+/* ovozli xabar */
+.bubble-voice {
+  width: min(100%, 300px);
+  max-width: 92%;
+  padding: 8px 12px 7px 8px;
+}
+.voice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.voice-play {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: #fff;
+  background: #3390ec;
+  transition:
+    transform 0.4s var(--ease-out-expo),
+    box-shadow 0.4s ease;
+}
+.voice-play:hover {
+  transform: scale(1.06);
+}
+.voice[data-playing="true"] .voice-play {
+  box-shadow: 0 0 0 5px rgb(51 144 236 / 0.18);
+}
+.voice-wave {
+  --prog: 0;
+  position: relative;
+  height: 26px;
+  cursor: pointer;
+  touch-action: none;
+}
+.voice-bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+.voice-bars i {
+  flex: 1;
+  min-width: 1.5px;
+  max-width: 3px;
+  border-radius: 2px;
+  background: #b9c3cf;
+}
+.voice-bars-on {
+  clip-path: inset(0 calc((1 - var(--prog)) * 100%) 0 0);
+}
+.voice-bars-on i {
+  background: #3390ec;
+}
+.voice-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1;
+  color: #3390ec;
+}
+.voice-meta .ml-auto {
+  color: rgb(0 0 0 / 0.42);
+  font-size: 11px;
+}
+.voice-unread {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3390ec;
+}
+
+/* ketma-ketlik: (mijoz xabari) → xabarim → «yozmoqda…» → javob */
+.chat.in .chat-lead {
+  animation: msg-pop 0.8s var(--ease-out-expo) 0.1s both;
+  transform-origin: 0% 100%;
+}
+.chat.in .chat-lead ~ .chat-me {
+  animation-delay: 0.6s;
+}
 .chat.in .chat-me {
   animation: msg-pop 0.8s var(--ease-out-expo) 0.3s both;
   transform-origin: 100% 100%;
@@ -1315,6 +1432,7 @@ article:nth-child(3n + 3) .app-stage .phone {
   transform-origin: 0% 100%;
 }
 @media (scripting: enabled) {
+  .chat:not(.in) .chat-lead,
   .chat:not(.in) .chat-me,
   .chat:not(.in) .bubble-reply {
     opacity: 0;
@@ -1499,6 +1617,7 @@ html:has(.shot-dialog[open]) {
   .bubble-typing i {
     animation: none !important;
   }
+  .chat .chat-lead,
   .chat .chat-me,
   .chat .bubble-reply {
     animation: none !important;

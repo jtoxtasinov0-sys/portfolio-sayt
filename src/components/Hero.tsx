@@ -15,6 +15,11 @@ const MAX_PIXEL = 26; // o‘tish paytidagi eng katta piksel (CSS px)
 const FRONT_AT = 0.62; // shu nuqtadan keyin faktlar chiqadi
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+// barqaror ekran balandligi (layout'dagi skript qo‘yadi): manzil paneli yig‘ilganda o‘zgarmaydi
+const stableVH = () => {
+  const v = parseFloat(document.documentElement.style.getPropertyValue("--vh"));
+  return v > 0 ? v * 100 : window.innerHeight;
+};
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (e0: number, e1: number, x: number) => {
   const t = clamp((x - e0) / (e1 - e0));
@@ -44,6 +49,12 @@ function ProofStack() {
       <Image src="/images/reviews/tayyor-logo.webp" alt="" width={28} height={28} className="h-7 w-7 rounded-full" />
       <Image src="/images/reviews/fikr-video-poster.webp" alt="" width={28} height={28} className="h-7 w-7 rounded-full object-cover" />
       <span className="avatar-initials grid h-7 w-7 place-items-center rounded-full text-[10px] font-semibold">FZ</span>
+      <span
+        className="avatar-initials grid h-7 w-7 place-items-center rounded-full text-[10px] font-semibold"
+        style={{ background: "linear-gradient(160deg, #e9cf8f, #a5803b)" }}
+      >
+        NA
+      </span>
     </span>
   );
 }
@@ -85,18 +96,26 @@ export default function Hero() {
     let loaded = false;
     let lastFront = false;
 
+    let drawn = ""; // oxirgi chizilgan holat: o‘zgarmagan bo‘lsa canvas qayta chizilmaydi
+
+    // o‘lcham haqiqatan o‘zgarganda gina: canvas.width berilsa, u tozalanadi
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 3);
       // clientWidth — transform (orqaga ketish effekti) ta’sir qilmaydigan asl o‘lcham
-      W = Math.max(1, Math.round(canvas.clientWidth * dpr));
-      H = Math.max(1, Math.round(canvas.clientHeight * dpr));
+      const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
+      const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+      if (w === W && h === H) return false;
+      W = w;
+      H = h;
       canvas.width = W;
       canvas.height = H;
+      drawn = "";
+      return true;
     };
 
     const progress = () => {
       const r = section.getBoundingClientRect();
-      const total = r.height - window.innerHeight;
+      const total = r.height - stableVH();
       return total > 0 ? clamp(-r.top / total) : 0;
     };
 
@@ -104,7 +123,7 @@ export default function Hero() {
     const exitProgress = () => {
       const next = section.nextElementSibling;
       if (!next) return 0;
-      const vh = window.innerHeight;
+      const vh = stableVH();
       return clamp((vh - next.getBoundingClientRect().top) / (0.45 * vh));
     };
 
@@ -134,6 +153,11 @@ export default function Hero() {
       const burst = Math.sin(Math.PI * te);
 
       const pxCss = Math.max(1, 1 + MAX_PIXEL * burst);
+
+      // kadr o‘zgarmagan — qayta chizish shart emas (scroll paytida telefonni yuklamaydi)
+      const key = `${W}x${H}|${i}|${te.toFixed(3)}|${pxCss.toFixed(2)}`;
+      if (key === drawn) return;
+      drawn = key;
 
       const A = imgs[i];
       const B = imgs[Math.min(i + 1, last)];
@@ -187,9 +211,11 @@ export default function Hero() {
     resize();
     schedule();
     window.addEventListener("scroll", schedule, { passive: true });
+    // o‘lcham o‘zgarsa — shu zahoti qayta chizamiz: tozalangan (bo‘sh) canvas ekranga chiqmasin
     const ro = new ResizeObserver(() => {
-      resize();
-      schedule();
+      if (!resize()) return;
+      cancelAnimationFrame(raf);
+      draw();
     });
     ro.observe(canvas);
 
@@ -208,9 +234,9 @@ export default function Hero() {
       ref={sectionRef}
       id="top"
       aria-label="Bosh qism"
-      className={reduced ? "relative" : "relative h-[230svh] lg:h-[260vh]"}
+      className={reduced ? "relative" : "hero-scroll relative"}
     >
-      <div ref={stageRef} className="hero-stage sticky top-0 h-[100svh] overflow-hidden">
+      <div ref={stageRef} className="hero-stage sticky top-0 overflow-hidden">
         <div className="hero-card absolute inset-0">
           {/* katta sarlavha — gavdaning orqasida, bitta qator */}
           <h1 className="hero-wordmark wordmark absolute inset-x-0 z-0 text-center text-ink">

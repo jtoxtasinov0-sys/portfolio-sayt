@@ -5,12 +5,18 @@ import { SectionHead } from "./Sections";
 import VideoNote from "./VideoNote";
 import ReelPlayer from "./ReelPlayer";
 import ShotViewer from "./ShotViewer";
+import VoiceMessage from "./VoiceMessage";
 
 function Avatar({ c, size, ring = false }: { c: ChatReview; size: number; ring?: boolean }) {
   const inner = c.avatar ? (
     <Image src={c.avatar} alt="" width={size} height={size} className="h-full w-full rounded-full object-cover" />
   ) : (
-    <span className="avatar-initials grid h-full w-full place-items-center rounded-full font-semibold">{c.initials}</span>
+    <span
+      className="avatar-initials grid h-full w-full place-items-center rounded-full font-semibold"
+      style={c.tint ? { background: c.tint } : undefined}
+    >
+      {c.initials}
+    </span>
   );
   return (
     <span
@@ -22,11 +28,21 @@ function Avatar({ c, size, ring = false }: { c: ChatReview; size: number; ring?:
   );
 }
 
+function Ticks({ time }: { time: string }) {
+  return (
+    <span className="bubble-time text-[#3d9b3c]">
+      {time}
+      <CheckCheck size={14} aria-hidden />
+    </span>
+  );
+}
+
 // Chat oynasi: avval mening xabarim, keyin «yozmoqda…», so‘ng mijozning javobi chiqadi (.in — ekranga kirganda)
 function ChatWindow({ c }: { c: ChatReview }) {
   const ig = c.app === "instagram";
+  const voice = c.reply.voice;
   return (
-    <div className={`chat reveal flex flex-1 flex-col ${ig ? "chat-ig" : "chat-tg"}`} role="img" aria-label={`${c.client} bilan yozishma. Javob: ${c.reply.text}`}>
+    <div className={`chat reveal flex flex-1 flex-col ${ig ? "chat-ig" : "chat-tg"}`}>
       <div className="chat-head" aria-hidden>
         <ChevronLeft size={22} className="-ml-1 shrink-0 opacity-70" />
         <Avatar c={c} size={36} ring={ig} />
@@ -42,33 +58,50 @@ function ChatWindow({ c }: { c: ChatReview }) {
         )}
       </div>
 
-      <div className="chat-body" aria-hidden>
+      <div className="chat-body">
+        {c.lead && (
+          <div className="chat-lead">
+            <div className="bubble bubble-in">{c.lead.text}</div>
+          </div>
+        )}
+
         {ig ? (
           <div className="chat-me">
             <div className="bubble bubble-me">{c.me.text}</div>
-            <div className="ig-preview">
-              {c.preview.image && (
-                <Image src={c.preview.image} alt="" width={600} height={310} sizes="(min-width: 768px) 360px, 70vw" className="h-auto w-full" />
-              )}
-              <div className="px-3.5 py-2.5">
-                <div className="text-[15px] font-semibold">{c.preview.title}</div>
-                <div className="text-[13px] opacity-50">{c.preview.domain}</div>
+            {c.preview && (
+              <div className="ig-preview">
+                {c.preview.image && (
+                  <Image src={c.preview.image} alt="" width={600} height={310} sizes="(min-width: 768px) 360px, 70vw" className="h-auto w-full" />
+                )}
+                <div className="px-3.5 py-2.5">
+                  <div className="text-[15px] font-semibold">{c.preview.title}</div>
+                  <div className="text-[13px] opacity-50">{c.preview.domain}</div>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         ) : (
           <div className="chat-me">
             <div className="bubble bubble-me">
-              <span className="tg-link">{c.me.text}</span>
-              <span className="tg-preview">
-                <span className="tg-site">{c.preview.site}</span>
-                <span className="block font-semibold">{c.preview.title}</span>
-                {c.preview.text && <span className="mt-0.5 block">{c.preview.text}</span>}
-              </span>
-              <span className="bubble-time text-[#3d9b3c]">
-                {c.me.time}
-                <CheckCheck size={14} />
-              </span>
+              {c.me.quote && (
+                <span className="tg-quote">
+                  <span className="tg-site">{c.me.quote.name}</span>
+                  <span className="block">{c.me.quote.text}</span>
+                </span>
+              )}
+              {c.preview ? (
+                <>
+                  <span className="tg-link">{c.me.text}</span>
+                  <span className="tg-preview">
+                    <span className="tg-site">{c.preview.site}</span>
+                    <span className="block font-semibold">{c.preview.title}</span>
+                    {c.preview.text && <span className="mt-0.5 block">{c.preview.text}</span>}
+                  </span>
+                </>
+              ) : (
+                c.me.text
+              )}
+              <Ticks time={c.me.time} />
             </div>
           </div>
         )}
@@ -76,15 +109,28 @@ function ChatWindow({ c }: { c: ChatReview }) {
         {c.day && <div className="chat-day">{c.day}</div>}
 
         <div className="msg-slot">
-          <div className="bubble bubble-typing">
+          <div className="bubble bubble-typing" aria-hidden>
             <i />
             <i />
             <i />
           </div>
-          <div className="bubble bubble-reply">
-            {c.reply.text}
-            {!ig && <span className="bubble-time">{c.reply.time}</span>}
-          </div>
+          {voice ? (
+            <div className="bubble bubble-reply bubble-voice">
+              <VoiceMessage
+                id={`voice-${c.id}`}
+                src={voice.src}
+                duration={voice.duration}
+                peaks={voice.peaks}
+                time={c.reply.time}
+                label={`${c.client} — ovozli xabar`}
+              />
+            </div>
+          ) : (
+            <div className="bubble bubble-reply">
+              {c.reply.text}
+              {!ig && <span className="bubble-time">{c.reply.time}</span>}
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -95,8 +141,8 @@ function ChatReviewCard({ c, i }: { c: ChatReview; i: number }) {
   return (
     <article id={`fikr-${c.id}`} className="flex flex-col">
       <figure className="reveal" style={{ transitionDelay: `${i * 120}ms` }}>
-        <Quote size={34} className="text-accent-soft" fill="currentColor" strokeWidth={0} aria-hidden />
-        <blockquote className="display mt-5 text-[clamp(30px,3.6vw,48px)]">{c.quote}</blockquote>
+        <Quote size={32} className="text-accent-soft" fill="currentColor" strokeWidth={0} aria-hidden />
+        <blockquote className="display mt-5 text-[clamp(28px,2.7vw,40px)]">{c.quote}</blockquote>
         <figcaption className="mt-6 flex items-center gap-3">
           <Avatar c={c} size={44} />
           <span className="leading-tight">
@@ -187,7 +233,7 @@ export default function Reviews() {
       </div>
 
       {/* yozishmalar */}
-      <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-20 md:grid-cols-2">
+      <div className="mx-auto grid max-w-6xl gap-x-8 gap-y-20 md:grid-cols-2 lg:grid-cols-3 xl:gap-x-10">
         {chats.map((c, i) => (
           <ChatReviewCard key={c.id} c={c} i={i} />
         ))}

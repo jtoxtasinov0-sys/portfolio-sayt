@@ -8,6 +8,8 @@ export const hero = {
   status: "Loyihalar qabul qilinmoqda",
   primaryCta: "Bog‘lanish",
   secondaryCta: "Ishlar",
+  proof: "Mijozlar fikri",
+  proofShort: "Fikrlar",
   // haqiqiy faktlar
   facts: [
     { value: "13", label: "AI agent ishlaydi" },
@@ -88,6 +90,7 @@ export type Project = {
   linkLabel: string;
   image: string | null;
   tint: string; // karta fonidagi yumshoq rang (loyiha brendidan)
+  review?: string; // shu loyiha bo‘yicha mijoz fikri bo‘lsa — uning id'si (reviews ichida)
 };
 
 export const sites: Project[] = [
@@ -110,6 +113,7 @@ export const sites: Project[] = [
     linkLabel: "adhamov-motion.vercel.app",
     image: "/images/projects/sites/motion.webp",
     tint: "#f0c9a8",
+    review: "motion",
   },
 ];
 
@@ -123,6 +127,7 @@ export const apps: Project[] = [
     linkLabel: "@tayyorsweet_bot",
     image: "/images/projects/screens/tayyor.webp",
     tint: "#efc8da",
+    review: "tayyor",
   },
   {
     name: "Lusso Brand",
@@ -143,6 +148,7 @@ export const apps: Project[] = [
     linkLabel: "@IPPO_by_fotimazuhrabot",
     image: "/images/projects/screens/ippo.webp",
     tint: "#e8dcc4",
+    review: "ippo",
   },
   {
     name: "Moliyachi Pro",
@@ -155,6 +161,96 @@ export const apps: Project[] = [
     tint: "#c9d5ec",
   },
 ];
+
+// Mijozlar fikri — faqat haqiqiy yozishma va videolar. Chatdagi matnlar o‘zgartirilmagan (asl skrinshot ham bor).
+export type ChatReview = {
+  id: string;
+  app: "instagram" | "telegram";
+  quote: string; // katta yozuv: mijoz so‘zlari lotinchada
+  client: string;
+  project: string;
+  avatar: string | null; // null — bosh harflar
+  initials: string;
+  day: string | null;
+  me: { text: string; time: string };
+  preview: { image: string | null; site: string; title: string; text: string | null; domain: string };
+  reply: { text: string; time: string };
+  shot: { src: string; width: number; height: number };
+};
+
+export const reviews = {
+  title: "Mijozlar nima deydi",
+  note: "Yozishma va videolar — tahrirsiz, qanday bo‘lsa shunday.",
+  // yugurik yozuv: mijozlarning o‘z so‘zlari
+  marquee: ["Buncha chiroyli", "Rahmat", "Mashaallah", "Yaxshi chiqibdi", "Katta sog‘ bo‘ling"],
+  videoNote: {
+    id: "video",
+    src: "/videos/fikr-video.mp4",
+    poster: "/images/reviews/fikr-video-poster.webp",
+    duration: 17,
+    label: "Video-fikr",
+    who: "Mijoz o‘z so‘zi bilan", // TODO: mijozning ismi va loyihasi (masalan "Ism — Loyiha")
+    text: "Bosing — ovoz bilan eshiting.",
+  },
+  reel: {
+    id: "motion",
+    src: "/videos/motion-reel.mp4",
+    poster: "/images/reviews/motion-reel-poster.webp",
+    label: "Sayt videoda",
+    project: "Motion Mastery Club",
+    text: "Tayyor sayt — ekranda, jonli.",
+    link: "https://adhamov-motion.vercel.app/",
+    linkLabel: "adhamov-motion.vercel.app",
+  },
+  chats: [
+    {
+      id: "tayyor",
+      app: "instagram",
+      quote: "Buncha chiroyli chiqipti, rahmat!",
+      client: "Tayyor & Sweet",
+      project: "Mini App · shirinliklar do‘koni",
+      avatar: "/images/reviews/tayyor-logo.webp",
+      initials: "TS",
+      day: "9-oktabr, 14:24",
+      me: {
+        text: "Assalamu alaykum yaxshimisiz? Siz uchun mini app yasagan edim ko‘rib berasizmi agar maqul kelsa o‘rnatib beraman",
+        time: "",
+      },
+      preview: {
+        image: "/images/reviews/tayyor-preview.webp",
+        site: "",
+        title: "Tayyor & Sweet 🍰",
+        text: null,
+        domain: "vercel.app",
+      },
+      reply: {
+        text: "Ва алейкум ассалом яхшимисиз бунча чиройли чикипти рахмат катта сог булинг",
+        time: "14:24",
+      },
+      shot: { src: "/images/reviews/tayyor-chat.webp", width: 860, height: 1037 },
+    },
+    {
+      id: "ippo",
+      app: "telegram",
+      quote: "Mashaallah, yaxshi chiqibdi",
+      client: "Fotima Zuhra",
+      project: "IPPO · Koreya kosmetikasi",
+      avatar: null,
+      initials: "FZ",
+      day: null,
+      me: { text: "https://ippo-miniapp.vercel.app", time: "15:22" },
+      preview: {
+        image: null,
+        site: "IPPO by Fotima Zuhra",
+        title: "IPPO by Fotima Zuhra — Koreya kosmetikasi",
+        text: "Koreyadan original kosmetika, jenshen, kollagen va vitaminlar — O‘zbekiston va Koreya bo‘ylab yetkazib berish",
+        domain: "ippo-miniapp.vercel.app",
+      },
+      reply: { text: "Assalomu aleykum Mashaallah yaxshi chiqibdi", time: "15:43" },
+      shot: { src: "/images/reviews/ippo-chat.webp", width: 860, height: 1314 },
+    },
+  ] satisfies ChatReview[],
+};
 
 export const process = [
   { title: "Tanishuv", text: "Vazifani tushunaman" },

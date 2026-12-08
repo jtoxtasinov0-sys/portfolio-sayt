@@ -2,6 +2,7 @@ import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Contact from "@/components/Contact";
 import RevealObserver from "@/components/RevealObserver";
+import Reviews from "@/components/Reviews";
 import SmoothScroll from "@/components/SmoothScroll";
 import { Brain, Faq, Process, Projects, Services, Statement } from "@/components/Sections";
 import { site } from "@/lib/site";
@@ -23,6 +24,7 @@ export default function Home() {
         <Brain />
         <Services />
         <Projects />
+        <Reviews />
         <Process />
         <Faq />
         <Contact />

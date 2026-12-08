@@ -4,6 +4,7 @@ import { site } from "@/lib/site";
 const links = [
   { href: "#ishlar", label: "Ishlar" },
   { href: "#xizmatlar", label: "Xizmatlar" },
+  { href: "#fikrlar", label: "Fikrlar" },
   { href: "#savollar", label: "Savollar" },
 ];
 

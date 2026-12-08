@@ -1,0 +1,197 @@
+import Image from "next/image";
+import { ArrowUpRight, CheckCheck, ChevronLeft, Phone, Quote, Video } from "lucide-react";
+import { reviews, type ChatReview } from "@/lib/content";
+import { SectionHead } from "./Sections";
+import VideoNote from "./VideoNote";
+import ReelPlayer from "./ReelPlayer";
+import ShotViewer from "./ShotViewer";
+
+function Avatar({ c, size, ring = false }: { c: ChatReview; size: number; ring?: boolean }) {
+  const inner = c.avatar ? (
+    <Image src={c.avatar} alt="" width={size} height={size} className="h-full w-full rounded-full object-cover" />
+  ) : (
+    <span className="avatar-initials grid h-full w-full place-items-center rounded-full font-semibold">{c.initials}</span>
+  );
+  return (
+    <span
+      className={`relative block shrink-0 rounded-full ${ring ? "ig-ring p-[2px]" : ""}`}
+      style={{ width: size + (ring ? 4 : 0), height: size + (ring ? 4 : 0), fontSize: size * 0.36 }}
+    >
+      {ring ? <span className="block h-full w-full rounded-full bg-white p-[1.5px]">{inner}</span> : inner}
+    </span>
+  );
+}
+
+// Chat oynasi: avval mening xabarim, keyin «yozmoqda…», so‘ng mijozning javobi chiqadi (.in — ekranga kirganda)
+function ChatWindow({ c }: { c: ChatReview }) {
+  const ig = c.app === "instagram";
+  return (
+    <div className={`chat reveal flex flex-1 flex-col ${ig ? "chat-ig" : "chat-tg"}`} role="img" aria-label={`${c.client} bilan yozishma. Javob: ${c.reply.text}`}>
+      <div className="chat-head" aria-hidden>
+        <ChevronLeft size={22} className="-ml-1 shrink-0 opacity-70" />
+        <Avatar c={c} size={36} ring={ig} />
+        <span className="min-w-0 leading-tight">
+          <span className="block truncate text-[15px] font-semibold">{c.client}</span>
+          <span className="block text-xs opacity-55">{ig ? "Instagram" : "Telegram"}</span>
+        </span>
+        {ig && (
+          <span className="ml-auto flex shrink-0 gap-4 opacity-75">
+            <Phone size={19} />
+            <Video size={21} />
+          </span>
+        )}
+      </div>
+
+      <div className="chat-body" aria-hidden>
+        {ig ? (
+          <div className="chat-me">
+            <div className="bubble bubble-me">{c.me.text}</div>
+            <div className="ig-preview">
+              {c.preview.image && (
+                <Image src={c.preview.image} alt="" width={600} height={310} sizes="(min-width: 768px) 360px, 70vw" className="h-auto w-full" />
+              )}
+              <div className="px-3.5 py-2.5">
+                <div className="text-[15px] font-semibold">{c.preview.title}</div>
+                <div className="text-[13px] opacity-50">{c.preview.domain}</div>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="chat-me">
+            <div className="bubble bubble-me">
+              <span className="tg-link">{c.me.text}</span>
+              <span className="tg-preview">
+                <span className="tg-site">{c.preview.site}</span>
+                <span className="block font-semibold">{c.preview.title}</span>
+                {c.preview.text && <span className="mt-0.5 block">{c.preview.text}</span>}
+              </span>
+              <span className="bubble-time text-[#3d9b3c]">
+                {c.me.time}
+                <CheckCheck size={14} />
+              </span>
+            </div>
+          </div>
+        )}
+
+        {c.day && <div className="chat-day">{c.day}</div>}
+
+        <div className="msg-slot">
+          <div className="bubble bubble-typing">
+            <i />
+            <i />
+            <i />
+          </div>
+          <div className="bubble bubble-reply">
+            {c.reply.text}
+            {!ig && <span className="bubble-time">{c.reply.time}</span>}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ChatReviewCard({ c, i }: { c: ChatReview; i: number }) {
+  return (
+    <article id={`fikr-${c.id}`} className="flex flex-col">
+      <figure className="reveal" style={{ transitionDelay: `${i * 120}ms` }}>
+        <Quote size={34} className="text-accent-soft" fill="currentColor" strokeWidth={0} aria-hidden />
+        <blockquote className="display mt-5 text-[clamp(30px,3.6vw,48px)]">{c.quote}</blockquote>
+        <figcaption className="mt-6 flex items-center gap-3">
+          <Avatar c={c} size={44} />
+          <span className="leading-tight">
+            <span className="block font-semibold">{c.client}</span>
+            <span className="mt-1 block text-sm text-paper/55">{c.project}</span>
+          </span>
+        </figcaption>
+      </figure>
+      <div className="mt-9 flex flex-1 flex-col">
+        <ChatWindow c={c} />
+      </div>
+      <div className="reveal mt-5">
+        <ShotViewer src={c.shot.src} width={c.shot.width} height={c.shot.height} alt={`${c.client} — asl skrinshot`}>
+          Asl skrinshot
+        </ShotViewer>
+      </div>
+    </article>
+  );
+}
+
+/* ——— Mijozlar fikri ——— */
+export default function Reviews() {
+  const { videoNote: vn, reel, chats } = reviews;
+  return (
+    <section id="fikrlar" className="reviews sheet relative z-10 -mt-9 overflow-hidden px-5 py-24 text-paper md:px-10 md:py-32">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-12 flex flex-col gap-6 md:mb-20 md:flex-row md:items-end md:justify-between md:gap-10">
+          <SectionHead title={reviews.title} className="" />
+          <p className="reveal max-w-[30ch] text-lg leading-relaxed text-paper/60 md:pb-3">{reviews.note}</p>
+        </div>
+
+        {/* videolar */}
+        <div className="grid gap-6 md:grid-cols-[1.1fr_0.9fr] md:gap-8">
+          <article id={`fikr-${vn.id}`} className="rv-stage rv-green reveal">
+            <div className="rv-stage-top">
+              <span className="label inline-flex items-center gap-2 text-accent-soft">
+                <span className="live-dot h-1.5 w-1.5 rounded-full bg-live" />
+                {vn.label}
+              </span>
+            </div>
+            <div className="flex flex-1 items-center justify-center py-8 md:py-10">
+              <VideoNote id={vn.id} src={vn.src} poster={vn.poster} duration={vn.duration} label={vn.label} />
+            </div>
+            <div>
+              <h3 className="display text-[clamp(24px,2.4vw,32px)]">{vn.who}</h3>
+              <p className="mt-2 text-paper/60">{vn.text}</p>
+            </div>
+          </article>
+
+          <article id={`fikr-${reel.id}`} className="rv-stage rv-orange reveal" style={{ transitionDelay: "120ms" }}>
+            <div className="rv-stage-top">
+              <span className="label text-[#ffb98a]">{reel.label}</span>
+            </div>
+            <div className="flex flex-1 items-center justify-center py-8 md:py-10">
+              <ReelPlayer id={reel.id} src={reel.src} poster={reel.poster} label={reel.project} />
+            </div>
+            <div>
+              <h3 className="display text-[clamp(24px,2.4vw,32px)]">{reel.project}</h3>
+              <p className="mt-2 text-paper/60">{reel.text}</p>
+              <a
+                href={reel.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-1.5 font-medium underline decoration-paper/25 underline-offset-4 transition-colors hover:decoration-paper"
+              >
+                {reel.linkLabel}
+                <ArrowUpRight size={16} aria-hidden />
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      {/* yugurik yozuv — mijozlarning o‘z so‘zlari */}
+      <div className="marquee -mx-5 my-20 md:-mx-10 md:my-28" aria-hidden>
+        <div className="marquee-track">
+          {[0, 1].map((k) => (
+            <div key={k} className="marquee-group">
+              {reviews.marquee.map((w, j) => (
+                <span key={w} className={`marquee-item ${j % 2 ? "is-solid" : ""}`}>
+                  {w}
+                  <span className="marquee-star">✦</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* yozishmalar */}
+      <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-20 md:grid-cols-2">
+        {chats.map((c, i) => (
+          <ChatReviewCard key={c.id} c={c} i={i} />
+        ))}
+      </div>
+    </section>
+  );
+}

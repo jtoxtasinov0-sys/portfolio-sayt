@@ -1,12 +1,12 @@
 import { Fragment } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Check, Plus } from "lucide-react";
+import { ArrowUpRight, Check, MessageCircleHeart, Plus } from "lucide-react";
 import { apps, brain, faq, process, services, sites, statement, type Project } from "@/lib/content";
 import OfficeViewer from "./OfficeViewer";
 
-function SectionHead({ title }: { title: string }) {
+export function SectionHead({ title, className = "mb-12 md:mb-20" }: { title: string; className?: string }) {
   return (
-    <h2 className="reveal-words headline mb-12 max-w-[16ch] text-[clamp(44px,7.4vw,118px)] md:mb-20">
+    <h2 className={`reveal-words headline max-w-[16ch] text-[clamp(44px,7.4vw,118px)] ${className}`}>
       <span className="sr-only">{title}</span>
       {title.split(" ").map((w, i) => (
         <Fragment key={i}>
@@ -150,6 +150,12 @@ function ProjectLink({ p }: { p: Project }) {
         {p.linkLabel}
         <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
       </a>
+      {p.review && (
+        <a href={`#fikr-${p.review}`} className="review-chip">
+          <MessageCircleHeart size={15} aria-hidden />
+          Mijoz fikri
+        </a>
+      )}
       <span className="flex flex-wrap gap-1.5">
         {p.tags.map((t) => (
           <span key={t} className="label rounded-full border border-ink/15 px-2.5 py-1 text-[11px] text-ink-2">
@@ -269,7 +275,7 @@ export function Projects() {
 /* ——— Jarayon ——— */
 export function Process() {
   return (
-    <section className="bg-sage-0 px-5 py-24 md:px-10 md:py-32">
+    <section className="relative z-10 -mt-9 rounded-t-[36px] bg-sage-0 px-5 py-24 md:px-10 md:py-32">
       <div className="mx-auto max-w-6xl">
         <SectionHead title="Qanday ishlaymiz" />
         <ol className="grid gap-px overflow-hidden rounded-[28px] bg-ink/10 sm:grid-cols-2 lg:grid-cols-5">

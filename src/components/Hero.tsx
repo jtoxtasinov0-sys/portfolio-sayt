@@ -37,6 +37,17 @@ function Wordmark({ text }: { text: string }) {
   );
 }
 
+// mijozlar fikri: uchta kichik avatar (haqiqiy fikr egalari)
+function ProofStack() {
+  return (
+    <span className="proof-stack flex -space-x-2" aria-hidden>
+      <Image src="/images/reviews/tayyor-logo.webp" alt="" width={28} height={28} className="h-7 w-7 rounded-full" />
+      <Image src="/images/reviews/fikr-video-poster.webp" alt="" width={28} height={28} className="h-7 w-7 rounded-full object-cover" />
+      <span className="avatar-initials grid h-7 w-7 place-items-center rounded-full text-[10px] font-semibold">FZ</span>
+    </span>
+  );
+}
+
 export default function Hero() {
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
@@ -235,9 +246,19 @@ export default function Hero() {
 
           {/* matn va tugmalar */}
           <div className="absolute inset-x-5 bottom-6 z-30 mx-auto max-w-[520px] text-center lg:inset-x-auto lg:bottom-10 lg:left-10 lg:mx-0 lg:max-w-[360px] lg:text-left xl:max-w-[430px]">
-            <div className="fade-up hidden items-center gap-2 rounded-full glass px-3 py-1.5 text-[13px] lg:inline-flex" style={{ animationDelay: "1.1s" }}>
-              <span className="live-dot h-2 w-2 rounded-full bg-live" />
-              {hero.status}
+            <div className="fade-up hidden flex-wrap items-center gap-2 lg:flex" style={{ animationDelay: "1.1s" }}>
+              <span className="inline-flex items-center gap-2 rounded-full glass px-3 py-1.5 text-[13px]">
+                <span className="live-dot h-2 w-2 rounded-full bg-live" />
+                {hero.status}
+              </span>
+              <a
+                href="#fikrlar"
+                className="group inline-flex items-center gap-2 rounded-full glass py-1 pl-1 pr-3 text-[13px] transition-colors hover:bg-white/80"
+              >
+                <ProofStack />
+                {hero.proof}
+                <ArrowRight size={13} className="transition-transform duration-500 group-hover:translate-x-0.5" aria-hidden />
+              </a>
             </div>
             <p className="fade-up text-[17px] leading-snug text-ink-2 lg:mt-4 lg:text-base" style={{ animationDelay: "1.25s" }}>
               {hero.lead}
@@ -249,6 +270,10 @@ export default function Hero() {
               </a>
               <a href="#ishlar" className="btn btn-ghost hidden lg:inline-flex">
                 {hero.secondaryCta}
+              </a>
+              <a href="#fikrlar" className="btn btn-ghost gap-2.5 pl-1.5 lg:hidden">
+                <ProofStack />
+                {hero.proofShort}
               </a>
             </div>
           </div>

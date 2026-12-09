@@ -14,7 +14,7 @@ export default function Nav() {
       {/* ism + kasb: har doim ko‘rinib turadi */}
       <a href="#top" className="glass flex items-center gap-3 rounded-full py-1 pl-1 pr-5" aria-label={`${site.name} — ${site.role}, bosh sahifa`}>
         <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-sage-2 ring-2 ring-white/80">
-          <Image src="/images/avatar.webp" alt="" fill sizes="40px" className="object-cover" />
+          <Image src="/images/avatar-v2.webp" alt="" fill sizes="40px" className="object-cover" />
         </span>
         <span className="flex flex-col leading-tight">
           <span className="text-sm font-semibold">{site.name}</span>

@@ -252,7 +252,7 @@ function ChatReviewCard({ c, i }: { c: ChatReview; i: number }) {
 export default function Reviews() {
   const { videoNote: vn, reel, chats } = reviews;
   return (
-    <section id="fikrlar" className="reviews sheet relative z-10 -mt-9 overflow-hidden px-5 py-24 text-paper md:px-10 md:py-32">
+    <section id="fikrlar" className="reviews sheet relative z-10 -mt-9 overflow-clip px-5 py-24 text-paper md:px-10 md:py-32">
       <div className="mx-auto max-w-6xl">
         <div className="mb-12 flex flex-col gap-6 md:mb-20 md:flex-row md:items-end md:justify-between md:gap-10">
           <SectionHead title={reviews.title} className="" />
@@ -328,7 +328,7 @@ export default function Reviews() {
       </div>
 
       {/* yozishmalar */}
-      <div className="mx-auto grid max-w-6xl gap-x-8 gap-y-20 md:grid-cols-2 lg:grid-cols-3 xl:gap-x-10">
+      <div className="rv-chats mx-auto grid max-w-6xl gap-x-8 gap-y-20 md:grid-cols-2 lg:grid-cols-3 xl:gap-x-10">
         {chats.map((c, i) => (
           <ChatReviewCard key={c.id} c={c} i={i} />
         ))}

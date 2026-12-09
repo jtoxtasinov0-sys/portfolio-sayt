@@ -1,8 +1,10 @@
 import { Fragment } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Check, MessageCircleHeart, Plus } from "lucide-react";
+import { ArrowUpRight, Check, MessageCircleHeart } from "lucide-react";
 import { apps, brain, faq, process, services, sites, statement, type Project } from "@/lib/content";
 import OfficeViewer from "./OfficeViewer";
+import ScrollRibbon from "./ScrollRibbon";
+import StackCards from "./StackCards";
 
 export function SectionHead({ title, className = "mb-12 md:mb-20" }: { title: string; className?: string }) {
   return (
@@ -93,7 +95,8 @@ export function Brain() {
 /* ——— Xizmatlar ——— */
 export function Services() {
   return (
-    <section id="xizmatlar" className="bg-sage-0 px-5 py-24 md:px-10 md:py-32">
+    <section id="xizmatlar" className="relative isolate bg-sage-0 px-5 py-24 md:px-10 md:py-32">
+      <ScrollRibbon shape="a" />
       <div className="mx-auto max-w-6xl">
         <SectionHead title="Nima qilib bera olaman" />
         <ol className="border-t border-ink/15">
@@ -292,23 +295,14 @@ export function Process() {
   );
 }
 
-/* ——— Savollar ——— */
+/* ——— Savollar: taxlanadigan kartalar (montajclub.com’dagi animatsiya) ——— */
 export function Faq() {
   return (
-    <section id="savollar" className="bg-sage-0 px-5 pb-32 pt-24 md:px-10 md:pb-44 md:pt-32">
+    <section id="savollar" className="relative isolate bg-sage-0 px-5 pb-32 pt-24 md:px-10 md:pb-44 md:pt-32">
+      <ScrollRibbon shape="b" />
       <div className="mx-auto max-w-6xl">
         <SectionHead title="Ko‘p so‘raladi" />
-        <div className="border-t border-ink/15">
-          {faq.map((f) => (
-            <details key={f.q} className="reveal group border-b border-ink/15">
-              <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 text-lg font-medium md:text-xl">
-                {f.q}
-                <Plus size={20} className="faq-icon shrink-0 transition-transform duration-300" aria-hidden />
-              </summary>
-              <p className="max-w-2xl pb-7 leading-relaxed text-ink-2">{f.a}</p>
-            </details>
-          ))}
-        </div>
+        <StackCards items={faq.map((f, i) => ({ key: String(i), title: f.q, text: f.a }))} />
       </div>
     </section>
   );

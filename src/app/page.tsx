@@ -1,6 +1,7 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Contact from "@/components/Contact";
+import AvailableToast from "@/components/AvailableToast";
 import RevealObserver from "@/components/RevealObserver";
 import Reviews from "@/components/Reviews";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -54,6 +55,7 @@ export default function Home() {
       </footer>
       <RevealObserver />
       <SmoothScroll />
+      <AvailableToast />
     </>
   );
 }

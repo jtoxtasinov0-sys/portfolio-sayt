@@ -367,6 +367,14 @@ export const faq = [
     q: "Narxi va muddati qancha?",
     a: "Vazifaga bog‘liq. Konsultatsiyada aniq aytaman.",
   },
+  {
+    q: "Natijani oldindan ko‘ramanmi?",
+    a: "Ha. Ishlab chiqishdan oldin prototip ko‘rsataman, keyin siz bilan birga qilamiz.",
+  },
+  {
+    q: "Kod kimniki bo‘ladi?",
+    a: "Sizniki. Ishga tushirgach hammasini topshiraman.",
+  },
 ];
 
 export const contact = {

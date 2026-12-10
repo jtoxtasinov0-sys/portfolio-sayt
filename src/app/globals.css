@@ -12,6 +12,8 @@
   --color-navy: #1a1f2c;
   --color-paper: #f5f4f7;
   --color-live: #30d158;
+  /* 3-rang (navy + krem + shaftoli): asosiy tugma va hero nuri */
+  --color-peach: #ff9b71;
 
   /* yagona harakat egri chizig‘i: tez boshlanib, yumshoq to‘xtaydi */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -121,15 +123,15 @@ section[id] {
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 0.34em), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 0.34em), transparent);
 }
-/* gradient: chapdan o‘ngga siyoh → shalfey-yashil, pastga qarab yashilroq + bir marta yaltirash.
+/* siyoh rang, pastga qarab biroz yorishadi (scroll bilan siljiydi).
    Har harf so‘zning o‘ziga tegishli bo‘lagini ko‘rsatadi (--i / --n) */
 .wm-char {
   display: inline-block;
   padding: 0.12em 0.03em 0.07em;
   margin: -0.12em -0.03em -0.07em;
   background-image:
-    linear-gradient(180deg, rgb(63 107 82 / 0) 18%, rgb(63 107 82 / 0.7) 72%, rgb(127 174 138 / 0.95) 100%),
-    linear-gradient(90deg, #2a4a43 0%, #1d2230 38%, #1d2230 58%, #2f5446 100%);
+    linear-gradient(180deg, rgb(74 84 112 / 0) 30%, rgb(74 84 112 / 0.55) 100%),
+    linear-gradient(90deg, #1d2230 0%, #1d2230 100%);
   background-size:
     100% 150%,
     calc(var(--n) * 100%) 100%;
@@ -202,6 +204,13 @@ section[id] {
 .btn-ghost:hover {
   background: rgb(255 255 255 / 0.85);
 }
+.btn-peach {
+  background: var(--color-peach);
+  color: var(--color-ink);
+}
+.btn-peach:hover {
+  background: #ff8a5c;
+}
 .btn-light {
   background: var(--color-paper);
   color: var(--color-ink);
@@ -223,7 +232,6 @@ section[id] {
 /* --wm: PORTFOLIO shrift o‘lchami, --sy: tik cho‘zish,
    --ph: portret (kvadrat) o‘lchami, --p: scroll (0..1), --exit: keyingi varaq ko‘tarilishi (0..1) */
 .hero-stage {
-  --hero-top: #e4ebe0;
   --p: 0;
   --exit: 0;
   --sy: 1.35;
@@ -260,14 +268,14 @@ section[id] {
   }
 }
 /* hero — karta: varaq ko‘tarilganda kichrayib, burchaklari yumaloqlanib orqaga ketadi.
-   Fon: boshning orqasida yorug‘lik, chetlarida shalfey-yashil gradient */
+   Fon — HeroGlass (qovurg‘ali shisha ortidan shaftoli nur); bu gradient — u chizilguncha zaxira */
 .hero-card {
   --hero-bottom: #e6ede2;
   background:
-    radial-gradient(42% 40% at 50% 34%, rgb(255 255 255 / 0.7), transparent 72%),
-    radial-gradient(60% 55% at -6% 8%, rgb(160 190 156 / 0.55), transparent 70%),
-    radial-gradient(55% 50% at 106% 18%, rgb(150 182 150 / 0.5), transparent 70%),
-    linear-gradient(180deg, var(--hero-top) 0%, var(--hero-bottom) 100%);
+    radial-gradient(70% 34% at 50% 66%, rgb(250 160 118 / 0.85), transparent 72%),
+    radial-gradient(45% 50% at -4% 12%, rgb(163 189 158 / 0.55), transparent 70%),
+    radial-gradient(40% 45% at 104% 30%, rgb(163 189 158 / 0.45), transparent 70%),
+    #eef2ea;
   transform: scale(calc(1 - var(--exit) * 0.08));
   transform-origin: 50% 0%;
   border-radius: calc(var(--exit) * 40px);
@@ -278,12 +286,19 @@ section[id] {
   .hero-card {
     --hero-bottom: #d6e2d2;
     background:
-      radial-gradient(36% 46% at 50% 40%, rgb(255 255 255 / 0.75), transparent 72%),
-      radial-gradient(48% 70% at -4% 100%, rgb(63 107 82 / 0.32), transparent 72%),
-      radial-gradient(48% 70% at 104% 100%, rgb(63 107 82 / 0.3), transparent 72%),
-      radial-gradient(50% 50% at 0% 0%, rgb(181 211 176 / 0.6), transparent 70%),
-      linear-gradient(180deg, var(--hero-top) 0%, var(--hero-bottom) 100%);
+      radial-gradient(34% 58% at 52% 98%, rgb(250 160 118 / 0.9), transparent 72%),
+      radial-gradient(34% 55% at -4% 12%, rgb(163 189 158 / 0.55), transparent 70%),
+      radial-gradient(30% 50% at 104% 30%, rgb(163 189 158 / 0.45), transparent 70%),
+      #eef2ea;
   }
+}
+/* shisha foni chizilgach — yumshoq paydo bo‘ladi */
+.hero-glass {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.hero-glass.on {
+  opacity: 1;
 }
 .hero-veil {
   opacity: calc(var(--exit) * 0.5);

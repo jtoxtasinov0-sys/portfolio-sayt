@@ -6,11 +6,10 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { hero } from "@/lib/content";
 import { site } from "@/lib/site";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
+import HeroGlass from "./HeroGlass";
 
 // Bitta kadr (burilishsiz). Bir nechta nom berilsa — scroll bilan piksel o‘tishi ishlaydi. "-sm" — telefon uchun
 const FRAMES = ["front"];
-const TOP_FROM = [228, 235, 224]; // #e4ebe0
-const TOP_TO = [184, 201, 179]; // #b8c9b3 — fotodagi shalfey
 const MAX_PIXEL = 26; // o‘tish paytidagi eng katta piksel (CSS px)
 const FRONT_AT = 0.42; // shu nuqtadan keyin faktlar chiqadi (keyingi varaq ko‘tarilishidan oldin)
 
@@ -20,7 +19,6 @@ const stableVH = () => {
   const v = parseFloat(document.documentElement.style.getPropertyValue("--vh"));
   return v > 0 ? v * 100 : window.innerHeight;
 };
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (e0: number, e1: number, x: number) => {
   const t = clamp((x - e0) / (e1 - e0));
   return t * t * (3 - 2 * t);
@@ -133,9 +131,6 @@ export default function Hero() {
       if (!alive) return;
       const p = progress();
 
-      const k = smooth(0, 0.8, p);
-      const top = TOP_FROM.map((c, i) => Math.round(lerp(c, TOP_TO[i], k))).join(" ");
-      stage.style.setProperty("--hero-top", `rgb(${top})`);
       stage.style.setProperty("--p", p.toFixed(4));
       stage.style.setProperty("--exit", smooth(0, 1, exitProgress()).toFixed(4));
 
@@ -239,6 +234,9 @@ export default function Hero() {
     >
       <div ref={stageRef} className="hero-stage sticky top-0 overflow-hidden">
         <div className="hero-card absolute inset-0">
+          {/* fon: qovurg‘ali shisha ortidan shaftoli nur */}
+          <HeroGlass />
+
           {/* katta sarlavha — gavdaning orqasida, bitta qator */}
           <h1 className="hero-wordmark wordmark absolute inset-x-0 z-0 text-center text-ink">
             <span className="sr-only">
@@ -291,7 +289,7 @@ export default function Hero() {
               {hero.lead}
             </p>
             <div className="fade-up mt-5 flex flex-wrap justify-center gap-2 lg:justify-start" style={{ animationDelay: "1.4s" }}>
-              <a href="#aloqa" className="btn btn-primary">
+              <a href="#aloqa" className="btn btn-peach">
                 {hero.primaryCta}
                 <ArrowRight size={16} aria-hidden />
               </a>

@@ -239,12 +239,12 @@ section[id] {
 }
 /* hero scroll uzunligi — barqaror balandlikdan; ostidagi bo‘shliq (panel yig‘ilganda) karta rangida */
 .hero-scroll {
-  height: calc(var(--vh, 1svh) * 230);
+  height: calc(var(--vh, 1svh) * 180);
   background: #e6ede2;
 }
 @media (min-width: 1024px) {
   .hero-scroll {
-    height: calc(var(--vh, 1vh) * 260);
+    height: calc(var(--vh, 1vh) * 200);
     background: #d6e2d2;
   }
 }
@@ -780,6 +780,37 @@ article:nth-child(3n + 3) .app-stage .phone {
     transform: none;
   }
 }
+/* telefonda: kartalar yonga suriladigan qator (Mini App'lar, saytlar, yozishmalar) — sahifa ancha qisqaradi,
+   keyingi karta chetdan ko‘rinib turadi. Qator ichida scroll'ga bog‘langan animatsiyalar ishlamaydi — o‘chiriladi */
+@media (max-width: 767px) {
+  .rail {
+    display: flex;
+    gap: 14px;
+    margin-inline: -20px;
+    padding: 4px 20px 28px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+  .rail > * {
+    flex: 0 0 min(80%, 340px);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .rail .site-stage,
+  .rail .app-stage,
+  .rail .site-stage .browser,
+  .rail .site-stage .browser img,
+  .rail.rv-chats .chat {
+    animation: none;
+  }
+}
 /* xizmat qatori: hover'da yumshoq fon */
 .svc-row {
   position: relative;
@@ -810,23 +841,6 @@ article:nth-child(3n + 3) .app-stage .phone {
   .svc-row:hover .svc-num {
     transform: translateX(10px);
   }
-}
-/* jarayon: har qadam tepasida chiziq chiziladi */
-.step {
-  position: relative;
-}
-.step::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 2px;
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform 1.3s var(--ease-out-expo) 0.25s;
-}
-.step.in::before {
-  transform: scaleX(1);
 }
 /* hero portreti: kattaroq va ozgina xira turadi, keyin sekin o‘z o‘lchamiga tushib tiniqlashadi */
 .portrait-in {
@@ -1267,52 +1281,6 @@ article:nth-child(3n + 3) .app-stage .phone {
 }
 .reel-sound[data-on="true"] .reel-sound-text {
   display: none;
-}
-
-/* yugurik yozuv */
-.marquee {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-.marquee-group {
-  display: flex;
-  flex-shrink: 0;
-}
-.marquee-item {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-anton), "Arial Narrow", sans-serif;
-  font-size: clamp(56px, 9vw, 148px);
-  line-height: 1.05;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgb(245 244 247 / 0.32);
-}
-.marquee-item.is-solid {
-  color: var(--color-accent-soft);
-  -webkit-text-stroke: 0;
-}
-.marquee-star {
-  margin: 0 0.32em;
-  font-family: var(--font-sans);
-  font-size: 0.34em;
-  color: var(--color-accent-soft);
-  -webkit-text-stroke: 0;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 /* chat oynalari */
@@ -2181,14 +2149,9 @@ html:has(.shot-dialog[open]) {
     transform: none !important;
     transition: none !important;
   }
-  .step::before {
-    transform: none;
-    transition: none;
-  }
   .btn {
     translate: none;
   }
-  .marquee-track,
   .vnote-halo,
   .vnote-eq i,
   .bubble-typing i {

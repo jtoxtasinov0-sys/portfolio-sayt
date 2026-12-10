@@ -5,7 +5,7 @@ import AvailableToast from "@/components/AvailableToast";
 import RevealObserver from "@/components/RevealObserver";
 import Reviews from "@/components/Reviews";
 import SmoothScroll from "@/components/SmoothScroll";
-import { Brain, Faq, Process, Projects, Services, Statement } from "@/components/Sections";
+import { Brain, Faq, Projects, Services, Statement } from "@/components/Sections";
 import { site, socials } from "@/lib/site";
 import { BrandIcon } from "@/components/Socials";
 
@@ -20,7 +20,6 @@ export default function Home() {
         <Services />
         <Projects />
         <Reviews />
-        <Process />
         <Faq />
         <Contact />
       </main>

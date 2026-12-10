@@ -221,17 +221,10 @@ function ChatReviewCard({ c, i }: { c: ChatReview; i: number }) {
   return (
     <article id={`fikr-${c.id}`} className="flex flex-col">
       <figure className="reveal" style={{ transitionDelay: `${i * 120}ms` }}>
-        <Quote size={32} className="text-accent-soft" fill="currentColor" strokeWidth={0} aria-hidden />
-        <blockquote className="display mt-5 text-[clamp(28px,2.7vw,40px)]">{c.quote}</blockquote>
-        <figcaption className="mt-6 flex items-center gap-3">
-          <Avatar c={c} size={44} />
-          <span className="leading-tight">
-            <span className="block font-semibold">{c.client}</span>
-            <span className="mt-1 block text-sm text-paper/55">{c.project}</span>
-          </span>
-        </figcaption>
+        <Quote size={28} className="text-accent-soft" fill="currentColor" strokeWidth={0} aria-hidden />
+        <blockquote className="display mt-4 text-[clamp(26px,2.5vw,36px)]">{c.quote}</blockquote>
       </figure>
-      <div className="mt-9 flex flex-1 flex-col">
+      <div className="mt-6 flex flex-1 flex-col">
         <ChatWindow c={c} />
       </div>
       {c.profile && (
@@ -252,9 +245,9 @@ function ChatReviewCard({ c, i }: { c: ChatReview; i: number }) {
 export default function Reviews() {
   const { videoNote: vn, reel, chats } = reviews;
   return (
-    <section id="fikrlar" className="reviews sheet relative z-10 -mt-9 overflow-clip px-5 py-24 text-paper md:px-10 md:py-32">
+    <section id="fikrlar" className="reviews sheet relative z-10 -mt-9 overflow-clip px-5 py-20 text-paper md:px-10 md:py-28">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-12 flex flex-col gap-6 md:mb-20 md:flex-row md:items-end md:justify-between md:gap-10">
+        <div className="mb-10 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between md:gap-10">
           <SectionHead title={reviews.title} className="" />
           <div className="reveal md:shrink-0 md:pb-3">
             <p className="max-w-[30ch] text-lg leading-relaxed text-paper/60">{reviews.note}</p>
@@ -288,7 +281,7 @@ export default function Reviews() {
                 {vn.label}
               </span>
             </div>
-            <div className="flex flex-1 items-center justify-center py-8 md:py-10">
+            <div className="flex flex-1 items-center justify-center py-6 md:py-8">
               <VideoNote id={vn.id} src={vn.src} poster={vn.poster} duration={vn.duration} label={`${vn.label} — ${vn.profile.name}`} />
             </div>
             {/* fikr egasi: bloger kartasi */}
@@ -303,7 +296,7 @@ export default function Reviews() {
                 <ArrowUpRight size={15} aria-hidden />
               </a>
             </div>
-            <div className="flex flex-1 items-center justify-center py-8 md:py-10">
+            <div className="flex flex-1 items-center justify-center py-6 md:py-8">
               <ReelPlayer id={reel.id} src={reel.src} poster={reel.poster} label={reel.project} />
             </div>
             <ProfileHead p={reel.profile} />
@@ -311,24 +304,8 @@ export default function Reviews() {
         </div>
       </div>
 
-      {/* yugurik yozuv — mijozlarning o‘z so‘zlari */}
-      <div className="marquee -mx-5 my-20 md:-mx-10 md:my-28" aria-hidden>
-        <div className="marquee-track">
-          {[0, 1].map((k) => (
-            <div key={k} className="marquee-group">
-              {reviews.marquee.map((w, j) => (
-                <span key={w} className={`marquee-item ${j % 2 ? "is-solid" : ""}`}>
-                  {w}
-                  <span className="marquee-star">✦</span>
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* yozishmalar */}
-      <div className="rv-chats mx-auto grid max-w-6xl gap-x-8 gap-y-20 md:grid-cols-2 lg:grid-cols-3 xl:gap-x-10">
+      {/* yozishmalar: telefonda — yonga suriladigan qator */}
+      <div className="rv-chats rail mt-16 max-w-6xl md:mx-auto md:mt-24 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-16 lg:grid-cols-3 xl:gap-x-10">
         {chats.map((c, i) => (
           <ChatReviewCard key={c.id} c={c} i={i} />
         ))}

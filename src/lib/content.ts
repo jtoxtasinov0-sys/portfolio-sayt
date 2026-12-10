@@ -85,7 +85,6 @@ export type Project = {
   name: string;
   type: string;
   text: string;
-  tags: string[];
   link: string;
   linkLabel: string;
   image: string | null;
@@ -98,7 +97,6 @@ export const sites: Project[] = [
     name: "Montaj Club",
     type: "Veb-platforma + bot",
     text: "Montajorlar uchun portfolio, reyting va buyurtmalar.",
-    tags: ["Next.js", "Telegram bot", "PWA"],
     link: "https://montajclub.com/",
     linkLabel: "montajclub.com",
     image: "/images/projects/sites/montaj.webp",
@@ -108,7 +106,6 @@ export const sites: Project[] = [
     name: "Motion Mastery Club",
     type: "Landing page",
     text: "Motion-montaj kursi: interaktiv demo va tariflar.",
-    tags: ["Landing page", "Interaktiv demo"],
     link: "https://adhamov-motion.vercel.app/",
     linkLabel: "adhamov-motion.vercel.app",
     image: "/images/projects/sites/motion.webp",
@@ -122,7 +119,6 @@ export const apps: Project[] = [
     name: "Tayyor & Sweet",
     type: "Mini App",
     text: "Shirinliklar do‘koni: savat va yetkazish.",
-    tags: ["Next.js", "Mini App", "PWA"],
     link: "https://t.me/tayyorsweet_bot",
     linkLabel: "@tayyorsweet_bot",
     image: "/images/projects/screens/tayyor.webp",
@@ -133,7 +129,6 @@ export const apps: Project[] = [
     name: "Lusso Brand",
     type: "Mini App",
     text: "Oyoq kiyim, ko‘zoynak va atirlar.",
-    tags: ["Mini App", "Telegram bot"],
     link: "https://t.me/lusso_brand_bot",
     linkLabel: "@lusso_brand_bot",
     image: "/images/projects/screens/lusso.webp",
@@ -144,7 +139,6 @@ export const apps: Project[] = [
     name: "IPPO by Fotimazuhra",
     type: "Mini App",
     text: "Koreya kosmetikasi va vitaminlar.",
-    tags: ["Mini App", "Telegram bot"],
     link: "https://t.me/IPPO_by_fotimazuhrabot",
     linkLabel: "@IPPO_by_fotimazuhrabot",
     image: "/images/projects/screens/ippo.webp",
@@ -155,7 +149,6 @@ export const apps: Project[] = [
     name: "Moliyachi Pro",
     type: "Bot + Mini App",
     text: "Kirim, chiqim, qarz va hisobotlar.",
-    tags: ["Mini App", "Hisobotlar"],
     link: "https://t.me/moliyachi_pro_bot",
     linkLabel: "@moliyachi_pro_bot",
     image: null, // TODO: Mini App skrinshoti kelsa — /images/projects/screens/moliyachi.webp
@@ -222,7 +215,6 @@ export type ChatReview = {
   app: "instagram" | "telegram";
   quote: string; // katta yozuv: mijoz so‘zlari lotinchada
   client: string;
-  project: string;
   avatar: string | null; // null — bosh harflar
   initials: string;
   tint?: string; // bosh harflar fonining rangi
@@ -239,10 +231,8 @@ export type ChatReview = {
 export const reviews = {
   title: "Mijozlar nima deydi",
   note: "Yozishma, video va ovozli xabarlar — tahrirsiz, qanday bo‘lsa shunday.",
-  // yugurik yozuv: mijozlarning o‘z so‘zlari
   // fikr qoldirganlarning jami auditoriyasi: 554K + 79.3K + 20K + 12.3K + 7.9K ≈ 673K
   reach: { value: "670K+", label: "fikr qoldirganlarning Instagram’dagi jami obunachisi" },
-  marquee: ["Buncha chiroyli", "Rahmat", "Mashaallah", "Yaxshi chiqibdi", "Alloh rozi bo‘lsin", "Katta sog‘ bo‘ling"],
   videoNote: {
     id: "video",
     src: "/videos/fikr-video.mp4",
@@ -267,7 +257,6 @@ export const reviews = {
       app: "instagram",
       quote: "Buncha chiroyli chiqipti, rahmat!",
       client: "Tayyor & Sweet",
-      project: "Mini App · shirinliklar do‘koni",
       avatar: "/images/reviews/tayyor-logo.webp",
       initials: "TS",
       day: "9-oktabr, 14:24",
@@ -294,7 +283,6 @@ export const reviews = {
       app: "telegram",
       quote: "Mashaallah, yaxshi chiqibdi",
       client: "Fotima Zuhra",
-      project: "IPPO · Koreya kosmetikasi",
       avatar: null,
       initials: "FZ",
       day: null,
@@ -315,7 +303,6 @@ export const reviews = {
       app: "telegram",
       quote: "Raxmat, Alloh rozi bo‘lsin",
       client: "Nurulloh aka",
-      project: "Lusso Brand · oyoq kiyim, ko‘zoynak, atirlar",
       avatar: null,
       initials: "NA",
       tint: "linear-gradient(160deg, #e9cf8f, #a5803b)",
@@ -345,14 +332,6 @@ export const reviews = {
     },
   ] satisfies ChatReview[],
 };
-
-export const process = [
-  { title: "Tanishuv", text: "Vazifani tushunaman" },
-  { title: "Taklif", text: "Muddat va narx" },
-  { title: "Prototip", text: "Oldindan ko‘rasiz" },
-  { title: "Ishlab chiqish", text: "Siz bilan birga" },
-  { title: "Ishga tushirish", text: "Topshiraman" },
-];
 
 export const faq = [
   {

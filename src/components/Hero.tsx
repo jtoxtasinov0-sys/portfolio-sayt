@@ -12,7 +12,7 @@ const FRAMES = ["front"];
 const TOP_FROM = [228, 235, 224]; // #e4ebe0
 const TOP_TO = [184, 201, 179]; // #b8c9b3 — fotodagi shalfey
 const MAX_PIXEL = 26; // o‘tish paytidagi eng katta piksel (CSS px)
-const FRONT_AT = 0.62; // shu nuqtadan keyin faktlar chiqadi
+const FRONT_AT = 0.42; // shu nuqtadan keyin faktlar chiqadi (keyingi varaq ko‘tarilishidan oldin)
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 // barqaror ekran balandligi (layout'dagi skript qo‘yadi): manzil paneli yig‘ilganda o‘zgarmaydi

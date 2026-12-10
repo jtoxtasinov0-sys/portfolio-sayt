@@ -223,5 +223,5 @@ export default function ScrollRibbon({ shape = "a" }: { shape?: "a" | "b" }) {
     };
   }, [shape]);
 
-  return <div ref={layerRef} aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" />;
+  return <div ref={layerRef} aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]" />;
 }

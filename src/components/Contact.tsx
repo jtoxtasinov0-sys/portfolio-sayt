@@ -50,7 +50,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="aloqa" className="sheet relative z-10 -mt-9 bg-navy px-5 py-24 text-paper md:px-10 md:py-32">
+    <section id="aloqa" className="sheet relative z-10 -mt-9 bg-navy px-5 py-20 text-paper md:px-10 md:py-28">
       <div className="mx-auto grid max-w-6xl gap-14 md:grid-cols-[1fr_1fr] md:gap-20">
         <div className="reveal">
           <h2 className="reveal-mask headline text-[clamp(48px,7vw,112px)]">

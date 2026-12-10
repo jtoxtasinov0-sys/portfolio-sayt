@@ -3,7 +3,6 @@ import Image from "next/image";
 import { ArrowUpRight, Check, MessageCircleHeart } from "lucide-react";
 import { apps, brain, faq, services, sites, statement, type Project } from "@/lib/content";
 import OfficeViewer from "./OfficeViewer";
-import ScrollRibbon from "./ScrollRibbon";
 import StackCards from "./StackCards";
 
 export function SectionHead({ title, className = "mb-10 md:mb-16" }: { title: string; className?: string }) {
@@ -95,8 +94,7 @@ export function Brain() {
 /* ——— Xizmatlar: 2 ustunli ixcham ro‘yxat ——— */
 export function Services() {
   return (
-    <section id="xizmatlar" className="relative isolate bg-sage-0 px-5 py-20 md:px-10 md:py-28">
-      <ScrollRibbon shape="a" />
+    <section id="xizmatlar" className="bg-sage-0 px-5 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-6xl">
         <SectionHead title="Nima qilib bera olaman" />
         <ol className="grid border-b border-ink/15 md:grid-cols-2 md:gap-x-14">
@@ -266,8 +264,7 @@ export function Projects() {
 /* ——— Savollar: taxlanadigan kartalar (montajclub.com’dagi animatsiya) ——— */
 export function Faq() {
   return (
-    <section id="savollar" className="relative isolate z-10 -mt-9 rounded-t-[36px] bg-sage-0 px-5 pb-24 pt-20 md:px-10 md:pb-32 md:pt-28">
-      <ScrollRibbon shape="b" />
+    <section id="savollar" className="relative z-10 -mt-9 rounded-t-[36px] bg-sage-0 px-5 pb-24 pt-20 md:px-10 md:pb-32 md:pt-28">
       <div className="mx-auto max-w-6xl">
         <SectionHead title="Ko‘p so‘raladi" />
         <StackCards items={faq.map((f, i) => ({ key: String(i), title: f.q, text: f.a }))} />

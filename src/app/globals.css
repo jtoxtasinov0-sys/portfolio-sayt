@@ -1920,11 +1920,6 @@ html:has(.shot-dialog[open]) {
   }
 }
 
-/* ——— scroll bilan chiziladigan lenta ——— */
-.ribbon-path {
-  stroke: #d6e0d0;
-}
-
 /* ——— pastdagi bildirishnoma: «hozir yangi loyihalar qabul qilmoqda» ——— */
 .toast {
   position: fixed;

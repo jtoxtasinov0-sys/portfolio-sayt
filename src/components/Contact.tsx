@@ -123,7 +123,7 @@ export default function Contact() {
               </Field>
               {/* spam tuzog‘i — odamlar ko‘rmaydi */}
               <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-              <button type="submit" disabled={status === "sending"} className="btn btn-light w-full">
+              <button type="submit" disabled={status === "sending"} className="btn btn-peach w-full">
                 {status === "sending" ? "Yuborilmoqda…" : "Arizani yuborish"}
               </button>
               {status === "error" && (

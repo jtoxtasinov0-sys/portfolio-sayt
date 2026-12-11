@@ -54,8 +54,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: var(--color-paper);
+  background: var(--color-peach);
+  color: var(--color-ink);
 }
 
 :focus-visible {
@@ -210,6 +210,10 @@ section[id] {
 }
 .btn-peach:hover {
   background: #ff8a5c;
+}
+.btn-peach:disabled {
+  opacity: 0.7;
+  cursor: progress;
 }
 .btn-light {
   background: var(--color-paper);
@@ -641,7 +645,7 @@ details[open] .faq-icon {
   inset: 0 0 auto 0;
   z-index: 90;
   height: 2px;
-  background: linear-gradient(90deg, var(--color-accent), #7fae8a);
+  background: linear-gradient(90deg, #ffc2a3, var(--color-peach));
   transform: scaleX(0);
   transform-origin: 0 50%;
   pointer-events: none;
@@ -875,11 +879,11 @@ article:nth-child(3n + 3) .app-stage .phone {
 }
 
 /* ——— mijozlar fikri ——— */
-/* to‘q varaq: yuqoridan yashil, pastdan iliq yorug‘lik */
+/* to‘q varaq: yuqoridan yashil, o‘ngda yengil shaftoli yorug‘lik */
 .reviews {
   background:
     radial-gradient(50% 30% at 12% 6%, rgb(63 107 82 / 0.42), transparent 72%),
-    radial-gradient(45% 26% at 92% 34%, rgb(255 122 48 / 0.12), transparent 70%),
+    radial-gradient(45% 26% at 92% 34%, rgb(255 155 113 / 0.13), transparent 70%),
     radial-gradient(60% 30% at 50% 100%, rgb(63 107 82 / 0.28), transparent 72%),
     var(--color-navy);
 }
@@ -916,7 +920,7 @@ article:nth-child(3n + 3) .app-stage .phone {
   --glow: rgb(127 174 138 / 0.3);
 }
 .rv-orange {
-  --glow: rgb(255 112 40 / 0.26);
+  --glow: rgb(255 155 113 / 0.26);
 }
 .rv-stage-top {
   display: flex;

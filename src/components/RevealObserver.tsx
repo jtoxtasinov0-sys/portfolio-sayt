@@ -74,7 +74,7 @@ export default function RevealObserver() {
         });
       });
       // magnit tugmalar
-      document.querySelectorAll<HTMLElement>(".btn-primary, [data-magnetic]").forEach((el) => {
+      document.querySelectorAll<HTMLElement>(".btn-primary, .btn-peach, [data-magnetic]").forEach((el) => {
         on(el, "pointermove", (e) => {
           const r = el.getBoundingClientRect();
           el.style.setProperty("--mx", `${((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1)}px`);
